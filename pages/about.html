@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Bugema University IT Department</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .about-hero {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><text x="50" y="50" font-size="50" text-anchor="middle" dy=".3em" fill="white">IT</text></svg>') repeat;
+            background-size: 100px 100px;
+        }
+        
+        .about-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .about-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .about-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .about-nav {
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+        }
+        
+        .about-nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 15px 0;
+        }
+        
+        .about-nav li {
+            margin: 0 20px;
+        }
+        
+        .about-nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 5px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .about-nav a:hover,
+        .about-nav a.active {
+            color: var(--secondary-color);
+        }
+        
+        .about-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        .about-nav a:hover::after,
+        .about-nav a.active::after {
+            width: 100%;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .about-intro {
+            background: var(--light-bg);
+        }
+        
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .intro-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .intro-text p {
+            color: var(--light-text);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .intro-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .stat-box .number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            display: block;
+        }
+        
+        .stat-box .label {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        
+        .intro-image {
+            position: relative;
+        }
+        
+        .intro-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 20px 20px 0 var(--secondary-color);
+        }
+        
+        .intro-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        
+        .mission-vision {
+            background: white;
+        }
+        
+        .mv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .mv-card {
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mv-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .mv-card.mission {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .mv-card.vision {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+        
+        .mv-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+        
+        .mv-card h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .mv-card p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .mv-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .mv-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .mv-list i {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .programs-section {
+            background: var(--light-bg);
+        }
+        
+        .programs-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .program-tab {
+            padding: 12px 30px;
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 30px;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .program-tab.active,
+        .program-tab:hover {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .program-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .program-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .program-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .program-duration {
+            display: inline-block;
+            padding: 5px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .program-body {
+            padding: 30px;
+        }
+        
+        .program-description {
+            color: var(--light-text);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .program-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .program-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .program-features i {
+            color: var(--secondary-color);
+            width: 20px;
+        }
+        
+        .program-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-bg);
+        }
+        
+        .program-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .program-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .achievements-section {
+            background: white;
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .achievement-card {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .achievement-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2.5rem;
+        }
+        
+        .achievement-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .achievement-year {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .achievement-card p {
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+        
+        .timeline-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: rgba(255,255,255,0.3);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -50px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -50px;
+        }
+        
+        .timeline-year {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        .accreditation-section {
+            background: var(--light-bg);
+            padding: 60px 0;
+        }
+        
+        .accreditation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            align-items: center;
+            margin-top: 40px;
+        }
+        
+        .accreditation-item {
+            text-align: center;
+        }
+        
+        .accreditation-item img {
+            max-width: 150px;
+            margin-bottom: 15px;
+            filter: grayscale(1);
+            transition: var(--transition);
+        }
+        
+        .accreditation-item:hover img {
+            filter: grayscale(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> +256312351400</span>
+                <span><i class="fas fa-envelope"></i>bugemauniv.ac.ug</span>
+            </div>
+            <div class="student-links">
+                <a href="students.html"><i class="fas fa-user-graduate"></i> Student Portal</a>
+                <a href="helpdesk.html"><i class="fas fa-headset"></i> Help Desk</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="../assets/logo_large.png" alt="Bugema University Logo">
+                <span>IT Department</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="about.html" class="active">About <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#department">About IT Department</a></li>
+                        <li><a href="#mission">Mission & Vision</a></li>
+                        <li><a href="#programs">Programs Offered</a></li>
+                        <li><a href="#achievements">Department Achievements</a></li>
+                    </ul>
+                </li>
+                <li><a href="staff.html">Staff & Lecturers</a></li>
+                <li><a href="students.html">Students</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="clubs.html">IT Clubs</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="opportunities.html">Opportunities</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="#" class="btn-login" onclick="openModal('login')">Login</a>
+                <a href="#" class="btn-register" onclick="openModal('register')">Register</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>About IT Department</h1>
+            <p>Empowering the next generation of technology leaders through excellence in education, research, and innovation</p>
+        </div>
+    </section>
+
+    <!-- About Navigation -->
+    <div class="about-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#department" class="active">Department</a></li>
+                <li><a href="#mission">Mission & Vision</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- About IT Department Section -->
+    <section id="department" class="about-intro section-padding">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text">
+                    <h2>About IT Department</h2>
+                    <p>The Information Technology Department at Bugema University was established in 2005 with a vision to provide quality education in computing and technology. Over the years, we have grown to become one of the leading IT departments in Uganda, producing graduates who are making significant contributions in the tech industry locally and internationally.</p>
+                    <p>Our department is committed to providing a learning environment that fosters innovation, critical thinking, and practical skills development. We combine theoretical knowledge with hands-on experience to ensure our students are well-prepared for the challenges of the modern tech industry.</p>
+                    
+                    <div class="intro-stats">
+                        <div class="stat-box">
+                            <span class="number">500+</span>
+                            <span class="label">Current Students</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="number">25+</span>
+                            <span class="label">Faculty Members</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="number">1000+</span>
+                            <span class="label">Alumni</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="intro-image">
+                    <img src="../assets/images/about/department-building.jpg" alt="IT Department Building">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section id="mission" class="mission-vision section-padding">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card mission">
+                    <div class="mv-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h2>Our Mission</h2>
+                    <p>To provide quality IT education that fosters innovation, critical thinking, and practical skills development, preparing students to become leaders in the digital age while upholding Christian values and ethical principles.</p>
+                    <ul class="mv-list">
+                        <li><i class="fas fa-check-circle"></i> Excellence in teaching and learning</li>
+                        <li><i class="fas fa-check-circle"></i> Cutting-edge curriculum development</li>
+                        <li><i class="fas fa-check-circle"></i> Industry-relevant skills training</li>
+                        <li><i class="fas fa-check-circle"></i> Character and integrity development</li>
+                    </ul>
+                </div>
+                
+                <div class="mv-card vision">
+                    <div class="mv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h2>Our Vision</h2>
+                    <p>To be the leading center of excellence in IT education and research in Uganda and beyond, producing graduates who transform society through technology and innovation, guided by Christian principles.</p>
+                    <ul class="mv-list">
+                        <li><i class="fas fa-check-circle"></i> Regional leader in IT education</li>
+                        <li><i class="fas fa-check-circle"></i> Innovation and research hub</li>
+                        <li><i class="fas fa-check-circle"></i> Industry partnership excellence</li>
+                        <li><i class="fas fa-check-circle"></i> Global recognition and impact</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="section-padding" style="background: white;">
+        <div class="container">
+            <h2 class="section-title">Our Core Values</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 50px;">
+                <div style="text-align: center; padding: 30px;">
+                    <i class="fas fa-star" style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 20px;"></i>
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Excellence</h3>
+                    <p style="color: var(--light-text);">Striving for the highest standards in teaching, research, and service</p>
+                </div>
+                <div style="text-align: center; padding: 30px;">
+                    <i class="fas fa-lightbulb" style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 20px;"></i>
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Innovation</h3>
+                    <p style="color: var(--light-text);">Encouraging creative thinking and novel solutions to challenges</p>
+                </div>
+                <div style="text-align: center; padding: 30px;">
+                    <i class="fas fa-handshake" style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 20px;"></i>
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Integrity</h3>
+                    <p style="color: var(--light-text);">Upholding ethical principles and professional conduct</p>
+                </div>
+                <div style="text-align: center; padding: 30px;">
+                    <i class="fas fa-users" style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 20px;"></i>
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Community</h3>
+                    <p style="color: var(--light-text);">Fostering collaboration and mutual support among students and staff</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Offered Section -->
+    <section id="programs" class="programs-section section-padding">
+        <div class="container">
+            <h2 class="section-title">Programs Offered</h2>
+            
+            <div class="programs-tabs">
+                <span class="program-tab active" data-program="all">All Programs</span>
+                <span class="program-tab" data-program="undergraduate">Undergraduate</span>
+                <span class="program-tab" data-program="diploma">Diploma</span>
+                <span class="program-tab" data-program="certificate">Certificate</span>
+            </div>
+            
+            <div class="programs-grid">
+                <!-- Bachelor of Information Technology -->
+                <div class="program-card" data-category="undergraduate">
+                    <div class="program-header">
+                        <h3>Bachelor of Information Technology</h3>
+                        <span class="program-duration">4 Years • Full Time</span>
+                    </div>
+                    <div class="program-body">
+                        <p class="program-description">Comprehensive program covering software development, networking, database systems, and IT management. Prepares students for diverse careers in the tech industry.</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> Web & Mobile Development</li>
+                            <li><i class="fas fa-check"></i> Database Systems</li>
+                            <li><i class="fas fa-check"></i> Network Administration</li>
+                            <li><i class="fas fa-check"></i> Cybersecurity Fundamentals</li>
+                            <li><i class="fas fa-check"></i> IT Project Management</li>
+                        </ul>
+                        <div class="program-footer">
+                            <span><i class="fas fa-users"></i> 200+ students</span>
+                            <a href="#" class="program-link">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bachelor of Computer Science -->
+                <div class="program-card" data-category="undergraduate">
+                    <div class="program-header">
+                        <h3>Bachelor of Computer Science</h3>
+                        <span class="program-duration">4 Years • Full Time</span>
+                    </div>
+                    <div class="program-body">
+                        <p class="program-description">Rigorous program focusing on theoretical foundations of computing, algorithms, programming languages, and software engineering principles.</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> Algorithms & Data Structures</li>
+                            <li><i class="fas fa-check"></i> Artificial Intelligence</li>
+                            <li><i class="fas fa-check"></i> Software Engineering</li>
+                            <li><i class="fas fa-check"></i> Computer Architecture</li>
+                            <li><i class="fas fa-check"></i> Theory of Computation</li>
+                        </ul>
+                        <div class="program-footer">
+                            <span><i class="fas fa-users"></i> 150+ students</span>
+                            <a href="#" class="program-link">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diploma in IT -->
+                <div class="program-card" data-category="diploma">
+                    <div class="program-header">
+                        <h3>Diploma in Information Technology</h3>
+                        <span class="program-duration">2 Years • Full Time</span>
+                    </div>
+                    <div class="program-body">
+                        <p class="program-description">Practical-oriented program designed to equip students with essential IT skills for immediate employment in the tech industry.</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> Programming Fundamentals</li>
+                            <li><i class="fas fa-check"></i> Web Design</li>
+                            <li><i class="fas fa-check"></i> Database Management</li>
+                            <li><i class="fas fa-check"></i> Computer Networks</li>
+                            <li><i class="fas fa-check"></i> IT Support</li>
+                        </ul>
+                        <div class="program-footer">
+                            <span><i class="fas fa-users"></i> 120+ students</span>
+                            <a href="#" class="program-link">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diploma in Computer Science -->
+                <div class="program-card" data-category="diploma">
+                    <div class="program-header">
+                        <h3>Diploma in Computer Science</h3>
+                        <span class="program-duration">2 Years • Full Time</span>
+                    </div>
+                    <div class="program-body">
+                        <p class="program-description">Foundation program in computer science principles, preparing students for further studies or entry-level programming positions.</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> Programming Concepts</li>
+                            <li><i class="fas fa-check"></i> Mathematics for Computing</li>
+                            <li><i class="fas fa-check"></i> Operating Systems</li>
+                            <li><i class="fas fa-check"></i> Web Development</li>
+                            <li><i class="fas fa-check"></i> Database Design</li>
+                        </ul>
+                        <div class="program-footer">
+                            <span><i class="fas fa-users"></i> 80+ students</span>
+                            <a href="#" class="program-link">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate in IT -->
+                <div class="program-card" data-category="certificate">
+                    <div class="program-header">
+                        <h3>Certificate in Information Technology</h3>
+                        <span class="program-duration">1 Year • Full Time</span>
+                    </div>
+                    <div class="program-body">
+                        <p class="program-description">Introductory program covering basic computer skills, office applications, and fundamental IT concepts.</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> Computer Literacy</li>
+                            <li><i class="fas fa-check"></i> Office Applications</li>
+                            <li><i class="fas fa-check"></i> Internet & Email</li>
+                            <li><i class="fas fa-check"></i> Basic Programming</li>
+                            <li><i class="fas fa-check"></i> Computer Maintenance</li>
+                        </ul>
+                        <div class="program-footer">
+                            <span><i class="fas fa-users"></i> 60+ students</span>
+                            <a href="#" class="program-link">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate in Computer Applications -->
+                <div class="program-card" data-category="certificate">
+                    <div class="program-header">
+                        <h3>Certificate in Computer Applications</h3>
+                        <span class="program-duration">6 Months • Full Time</span>
+                    </div>
+                    <div class="program-body">
+                        <p class="program-description">Short-term program focused on practical computer skills for office environments and everyday use.</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> Windows OS</li>
+                            <li><i class="fas fa-check"></i> Microsoft Word</li>
+                            <li><i class="fas fa-check"></i> Microsoft Excel</li>
+                            <li><i class="fas fa-check"></i> Microsoft PowerPoint</li>
+                            <li><i class="fas fa-check"></i> Internet Skills</li>
+                        </ul>
+                        <div class="program-footer">
+                            <span><i class="fas fa-users"></i> 100+ students</span>
+                            <a href="#" class="program-link">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#" class="btn-primary">Download Full Program Brochure</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Department Achievements Section -->
+    <section id="achievements" class="achievements-section section-padding">
+        <div class="container">
+            <h2 class="section-title">Department Achievements</h2>
+            
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Best IT Department</h3>
+                    <div class="achievement-year">2023</div>
+                    <p>Awarded by the National Information Technology Authority for excellence in IT education and research.</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Hackathon Champions</h3>
+                    <div class="achievement-year">2022-2023</div>
+                    <p>Won the National Inter-University Hackathon for two consecutive years, demonstrating superior coding skills.</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>NCHE Accreditation</h3>
+                    <div class="achievement-year">2022</div>
+                    <p>All programs fully accredited by the National Council for Higher Education, meeting international standards.</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Research Excellence</h3>
+                    <div class="achievement-year">2023</div>
+                    <p>Published 25+ research papers in international journals and conferences in the past year.</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Industry Partnerships</h3>
+                    <div class="achievement-year">2024</div>
+                    <p>Established partnerships with 20+ leading tech companies, providing internship and job opportunities.</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Alumni Success</h3>
+                    <div class="achievement-year">2024</div>
+                    <p>95% graduate employment rate within 6 months of graduation, with alumni working at top companies worldwide.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 20px; color: white;">Our Journey</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 50px; color: rgba(255,255,255,0.9);">Key milestones in the history of the IT Department</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2005</div>
+                        <h3>Department Founded</h3>
+                        <p>IT Department established with 25 students and 3 faculty members.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2010</div>
+                        <h3>First Graduates</h3>
+                        <p>First cohort of 20 students graduated with Bachelor's degrees.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2015</div>
+                        <h3>New Building</h3>
+                        <p>Inauguration of the new IT building with modern labs and facilities.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2018</div>
+                        <h3>Research Center</h3>
+                        <p>Established the IT Research and Innovation Center.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <h3>Online Learning</h3>
+                        <p>Launched online learning platform and virtual labs.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023</div>
+                        <h3>500+ Students</h3>
+                        <p>Department reaches 500+ students milestone.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accreditation Section -->
+    <section class="accreditation-section">
+        <div class="container">
+            <h2 class="section-title">Accreditations & Partnerships</h2>
+            
+            <div class="accreditation-grid">
+                <div class="accreditation-item">
+                    <img src="../assets/images/accreditation/nche.png" alt="NCHE">
+                    <p>National Council for Higher Education</p>
+                </div>
+                <div class="accreditation-item">
+                    <img src="../assets/images/accreditation/icta.png" alt="ICTA">
+                    <p>National IT Authority</p>
+                </div>
+                <div class="accreditation-item">
+                    <img src="../assets/images/accreditation/cisco.png" alt="Cisco">
+                    <p>Cisco Networking Academy</p>
+                </div>
+                <div class="accreditation-item">
+                    <img src="../assets/images/accreditation/microsoft.png" alt="Microsoft">
+                    <p>Microsoft Imagine Academy</p>
+                </div>
+                <div class="accreditation-item">
+                    <img src="../assets/images/accreditation/oracle.png" alt="Oracle">
+                    <p>Oracle Academy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section style="padding: 80px 0; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Ready to Start Your Journey?</h2>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px;">Join the IT Department at Bugema University and become part of a community that's shaping the future of technology.</p>
+            <a href="contact.html" class="btn-primary" style="background: white; color: var(--primary-color);">Contact Admissions</a>
+            <a href="#" class="btn-secondary" style="margin-left: 20px;">Apply Now</a>
+        </div>
+    </section>
+
+    <!-- Footer (same as index.html) -->
+    <footer>
+        <!-- ... footer content ... -->
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <!-- ... modal content ... -->
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Smooth scrolling for about navigation
+        document.querySelectorAll('.about-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Update active state
+                    document.querySelectorAll('.about-nav a').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Update active nav on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPosition = window.scrollY + 150;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionBottom = sectionTop + section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                    document.querySelectorAll('.about-nav a').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+
+        // Program tab filtering
+        document.querySelectorAll('.program-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.program-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.dataset.program;
+                const programs = document.querySelectorAll('.program-card');
+                
+                programs.forEach(program => {
+                    if (category === 'all' || program.dataset.category === category) {
+                        program.style.display = 'block';
+                    } else {
+                        program.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

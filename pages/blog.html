@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Bugema University IT Department</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .blog-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .blog-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .blog-category {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 30px;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .blog-category.active,
+        .blog-category:hover {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .featured-post {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+        }
+        
+        .featured-post-image {
+            height: 400px;
+            overflow: hidden;
+        }
+        
+        .featured-post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .featured-post-content {
+            padding: 40px;
+        }
+        
+        .featured-post-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .featured-post-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .featured-post-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            color: var(--light-text);
+        }
+        
+        .featured-post-excerpt {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .blog-card-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .blog-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .blog-card:hover .blog-card-image img {
+            transform: scale(1.1);
+        }
+        
+        .blog-card-category {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .blog-card-content {
+            padding: 20px;
+        }
+        
+        .blog-card-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .blog-card-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        
+        .blog-card-meta i {
+            color: var(--secondary-color);
+            margin-right: 5px;
+        }
+        
+        .blog-card-excerpt {
+            color: var(--light-text);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .read-more {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+        
+        .read-more:hover {
+            gap: 10px;
+            color: var(--primary-color);
+        }
+        
+        .popular-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 30px 0;
+        }
+        
+        .tag {
+            padding: 5px 15px;
+            background: var(--light-bg);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .tag:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .sidebar {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .sidebar-widget {
+            margin-bottom: 40px;
+        }
+        
+        .sidebar-widget h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .sidebar-widget h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+        
+        .popular-posts li {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .popular-posts img {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        
+        .popular-posts h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .popular-posts .date {
+            font-size: 0.8rem;
+            color: var(--light-text);
+        }
+        
+        .newsletter-widget {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .newsletter-widget h4 {
+            margin-bottom: 15px;
+        }
+        
+        .newsletter-widget input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .newsletter-widget button {
+            width: 100%;
+            padding: 10px;
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar and Navigation (same as previous pages) -->
+    <!-- ... -->
+
+    <!-- Blog Hero Section -->
+    <section class="blog-hero">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 20px;">Tech Blog & Articles</h1>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Insights, tutorials, and experiences from the Bugema IT community</p>
+        </div>
+    </section>
+
+    <!-- Blog Categories -->
+    <section class="blog-categories-section">
+        <div class="container">
+            <div class="blog-categories">
+                <span class="blog-category active" data-category="all">All Posts</span>
+                <span class="blog-category" data-category="programming">Programming</span>
+                <span class="blog-category" data-category="cybersecurity">Cybersecurity</span>
+                <span class="blog-category" data-category="ai">AI & Data Science</span>
+                <span class="blog-category" data-category="experiences">Student Experiences</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="blog-main" style="padding: 40px 0 60px;">
+        <div class="container">
+            <div class="blog-layout" style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px;">
+                <!-- Main Content -->
+                <div class="blog-posts">
+                    <!-- Featured Post -->
+                    <div class="featured-post">
+                        <div class="featured-post-image">
+                            <img src="../assets/images/blog/featured.jpg" alt="Featured Post">
+                        </div>
+                        <div class="featured-post-content">
+                            <span class="featured-post-category">AI & Data Science</span>
+                            <h2 class="featured-post-title">The Future of AI in Uganda's Tech Ecosystem</h2>
+                            <div class="featured-post-meta">
+                                <span><i class="fas fa-user"></i> Dr. John Mukasa</span>
+                                <span><i class="fas fa-calendar"></i> March 10, 2024</span>
+                                <span><i class="fas fa-comments"></i> 12 Comments</span>
+                            </div>
+                            <p class="featured-post-excerpt">Exploring how artificial intelligence is transforming industries in Uganda and what it means for IT students. From agriculture to healthcare, AI is creating new opportunities for innovation and career growth. Learn about the latest trends and how you can prepare for the AI revolution.</p>
+                            <a href="blog-post.html?id=1" class="btn-primary">Read Full Article</a>
+                        </div>
+                    </div>
+
+                    <!-- Blog Grid -->
+                    <div class="blog-grid">
+                        <!-- Programming Post -->
+                        <div class="blog-card" data-category="programming">
+                            <div class="blog-card-image">
+                                <img src="../assets/images/blog/programming1.jpg" alt="Python Tutorial">
+                                <span class="blog-card-category">Programming</span>
+                            </div>
+                            <div class="blog-card-content">
+                                <h3 class="blog-card-title">Python for Beginners: A Complete Guide</h3>
+                                <div class="blog-card-meta">
+                                    <span><i class="fas fa-user"></i> Brian Ochieng</span>
+                                    <span><i class="fas fa-calendar"></i> March 8, 2024</span>
+                                </div>
+                                <p class="blog-card-excerpt">Start your programming journey with Python. This comprehensive guide covers basics to advanced concepts with practical examples.</p>
+                                <a href="blog-post.html?id=2" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Cybersecurity Post -->
+                        <div class="blog-card" data-category="cybersecurity">
+                            <div class="blog-card-image">
+                                <img src="../assets/images/blog/security1.jpg" alt="Cybersecurity Basics">
+                                <span class="blog-card-category">Cybersecurity</span>
+                            </div>
+                            <div class="blog-card-content">
+                                <h3 class="blog-card-title">Essential Cybersecurity Practices for Students</h3>
+                                <div class="blog-card-meta">
+                                    <span><i class="fas fa-user"></i> Prof. Sarah Namutebi</span>
+                                    <span><i class="fas fa-calendar"></i> March 5, 2024</span>
+                                </div>
+                                <p class="blog-card-excerpt">Learn how to protect your digital identity and data. Essential security practices every IT student should know.</p>
+                                <a href="blog-post.html?id=3" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Student Experience -->
+                        <div class="blog-card" data-category="experiences">
+                            <div class="blog-card-image">
+                                <img src="../assets/images/blog/experience1.jpg" alt="Internship Experience">
+                                <span class="blog-card-category">Student Experiences</span>
+                            </div>
+                            <div class="blog-card-content">
+                                <h3 class="blog-card-title">My Internship Journey at Google</h3>
+                                <div class="blog-card-meta">
+                                    <span><i class="fas fa-user"></i> Grace Achieng</span>
+                                    <span><i class="fas fa-calendar"></i> March 3, 2024</span>
+                                </div>
+                                <p class="blog-card-excerpt">A final year student shares her experience interning at Google, the challenges, learnings, and how it shaped her career.</p>
+                                <a href="blog-post.html?id=4" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- AI Post -->
+                        <div class="blog-card" data-category="ai">
+                            <div class="blog-card-image">
+                                <img src="../assets/images/blog/ai1.jpg" alt="Machine Learning">
+                                <span class="blog-card-category">AI & Data Science</span>
+                            </div>
+                            <div class="blog-card-content">
+                                <h3 class="blog-card-title">Getting Started with Machine Learning</h3>
+                                <div class="blog-card-meta">
+                                    <span><i class="fas fa-user"></i> Dr. Robert Kato</span>
+                                    <span><i class="fas fa-calendar"></i> March 1, 2024</span>
+                                </div>
+                                <p class="blog-card-excerpt">A beginner's guide to machine learning concepts, algorithms, and practical projects to build your portfolio.</p>
+                                <a href="blog-post.html?id=5" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Programming Post -->
+                        <div class="blog-card" data-category="programming">
+                            <div class="blog-card-image">
+                                <img src="../assets/images/blog/programming2.jpg" alt="Web Development">
+                                <span class="blog-card-category">Programming</span>
+                            </div>
+                            <div class="blog-card-content">
+                                <h3 class="blog-card-title">Modern Web Development Trends 2024</h3>
+                                <div class="blog-card-meta">
+                                    <span><i class="fas fa-user"></i> Sarah Akello</span>
+                                    <span><i class="fas fa-calendar"></i> February 28, 2024</span>
+                                </div>
+                                <p class="blog-card-excerpt">Explore the latest trends in web development including frameworks, tools, and best practices for 2024.</p>
+                                <a href="blog-post.html?id=6" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Cybersecurity Post -->
+                        <div class="blog-card" data-category="cybersecurity">
+                            <div class="blog-card-image">
+                                <img src="../assets/images/blog/security2.jpg" alt="Ethical Hacking">
+                                <span class="blog-card-category">Cybersecurity</span>
+                            </div>
+                            <div class="blog-card-content">
+                                <h3 class="blog-card-title">Introduction to Ethical Hacking</h3>
+                                <div class="blog-card-meta">
+                                    <span><i class="fas fa-user"></i> Michael Okello</span>
+                                    <span><i class="fas fa-calendar"></i> February 25, 2024</span>
+                                </div>
+                                <p class="blog-card-excerpt">Learn the basics of ethical hacking, tools, techniques, and how to start your career in cybersecurity.</p>
+                                <a href="blog-post.html?id=7" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div style="text-align: center; margin-top: 50px;">
+                        <a href="#" class="btn-primary" style="display: inline-block;">Load More Articles</a>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <!-- Search Widget -->
+                    <div class="sidebar-widget">
+                        <h3>Search</h3>
+                        <div style="display: flex;">
+                            <input type="text" placeholder="Search articles..." style="flex: 1; padding: 10px; border: 2px solid var(--light-bg); border-radius: 5px 0 0 5px;">
+                            <button style="padding: 10px 20px; background: var(--secondary-color); color: white; border: none; border-radius: 0 5px 5px 0; cursor: pointer;"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Popular Tags -->
+                    <div class="sidebar-widget">
+                        <h3>Popular Tags</h3>
+                        <div class="popular-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">React</span>
+                            <span class="tag">Cybersecurity</span>
+                            <span class="tag">AI</span>
+                            <span class="tag">Machine Learning</span>
+                            <span class="tag">Web Development</span>
+                            <span class="tag">Database</span>
+                            <span class="tag">Cloud</span>
+                        </div>
+                    </div>
+
+                    <!-- Popular Posts -->
+                    <div class="sidebar-widget">
+                        <h3>Popular Posts</h3>
+                        <ul class="popular-posts" style="list-style: none;">
+                            <li>
+                                <img src="../assets/images/blog/thumb1.jpg" alt="Post">
+                                <div>
+                                    <h4><a href="#" style="color: var(--primary-color);">10 Tips for Coding Interviews</a></h4>
+                                    <span class="date"><i class="fas fa-calendar"></i> Feb 20, 2024</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="../assets/images/blog/thumb2.jpg" alt="Post">
+                                <div>
+                                    <h4><a href="#" style="color: var(--primary-color);">Understanding Blockchain</a></h4>
+                                    <span class="date"><i class="fas fa-calendar"></i> Feb 18, 2024</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="../assets/images/blog/thumb3.jpg" alt="Post">
+                                <div>
+                                    <h4><a href="#" style="color: var(--primary-color);">Study Abroad Opportunities</a></h4>
+                                    <span class="date"><i class="fas fa-calendar"></i> Feb 15, 2024</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter Widget -->
+                    <div class="sidebar-widget">
+                        <div class="newsletter-widget">
+                            <h4>Subscribe to Newsletter</h4>
+                            <p>Get the latest articles and news delivered to your inbox.</p>
+                            <input type="email" placeholder="Your email address">
+                            <button onclick="subscribeNewsletter()">Subscribe</button>
+                        </div>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="sidebar-widget">
+                        <h3>Categories</h3>
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 10px;"><a href="#" style="color: var(--light-text);">Programming (24)</a></li>
+                            <li style="margin-bottom: 10px;"><a href="#" style="color: var(--light-text);">Cybersecurity (18)</a></li>
+                            <li style="margin-bottom: 10px;"><a href="#" style="color: var(--light-text);">AI & Data Science (15)</a></li>
+                            <li style="margin-bottom: 10px;"><a href="#" style="color: var(--light-text);">Student Experiences (12)</a></li>
+                            <li style="margin-bottom: 10px;"><a href="#" style="color: var(--light-text);">Career Advice (9)</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (same as index.html) -->
+    <footer>
+        <!-- ... footer content ... -->
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Blog category filtering
+        document.querySelectorAll('.blog-category').forEach(category => {
+            category.addEventListener('click', function() {
+                document.querySelectorAll('.blog-category').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                
+                const selectedCategory = this.dataset.category;
+                const posts = document.querySelectorAll('.blog-card');
+                
+                posts.forEach(post => {
+                    if (selectedCategory === 'all' || post.dataset.category === selectedCategory) {
+                        post.style.display = 'block';
+                    } else {
+                        post.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Tag filtering
+        document.querySelectorAll('.tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                window.bugemaIT.showAlert(`Showing articles tagged: ${this.textContent}`, 'info');
+            });
+        });
+        
+        // Newsletter subscription
+        function subscribeNewsletter() {
+            const email = document.querySelector('.newsletter-widget input').value;
+            if (email && email.includes('@')) {
+                window.bugemaIT.showAlert('Successfully subscribed to newsletter!', 'success');
+                document.querySelector('.newsletter-widget input').value = '';
+            } else {
+                window.bugemaIT.showAlert('Please enter a valid email address.', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

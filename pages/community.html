@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - Bugema University IT Department</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .community-hero {
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .community-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: -50px auto 50px;
+            max-width: 900px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: block;
+        }
+        
+        .stat-card .label {
+            color: var(--light-text);
+        }
+        
+        .community-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        /* Forum Section */
+        .forum-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .forum-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .forum-header h2 {
+            color: var(--primary-color);
+        }
+        
+        .new-topic-btn {
+            padding: 12px 25px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .new-topic-btn:hover {
+            background: var(--primary-color);
+        }
+        
+        .forum-categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 10px;
+        }
+        
+        .forum-cat {
+            padding: 8px 20px;
+            cursor: pointer;
+            color: var(--light-text);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .forum-cat.active {
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        
+        .topic-list {
+            list-style: none;
+        }
+        
+        .topic-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--light-bg);
+            transition: var(--transition);
+        }
+        
+        .topic-item:hover {
+            background: var(--light-bg);
+        }
+        
+        .topic-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        
+        .topic-content {
+            flex: 1;
+        }
+        
+        .topic-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .topic-meta {
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+        
+        .topic-meta i {
+            color: var(--secondary-color);
+            margin-right: 5px;
+        }
+        
+        .topic-stats {
+            display: flex;
+            gap: 20px;
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        
+        .topic-stats span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .topic-stats i {
+            color: var(--secondary-color);
+        }
+        
+        .topic-last-reply {
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+        
+        /* Coding Challenges */
+        .challenges-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+        
+        .challenge-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .challenge-difficulty {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .difficulty-easy { background: #27ae60; }
+        .difficulty-medium { background: #f39c12; }
+        .difficulty-hard { background: #e74c3c; }
+        
+        .challenge-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .challenge-meta {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .challenge-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: white;
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .challenge-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Resource Sharing */
+        .resources-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .resource-share-card {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .resource-info {
+            flex: 1;
+        }
+        
+        .resource-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .resource-meta {
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+        
+        .resource-download {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+        
+        .share-resource-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .share-resource-btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* Leaderboard */
+        .leaderboard-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid var(--light-bg);
+        }
+        
+        .leaderboard-rank {
+            width: 30px;
+            height: 30px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .leaderboard-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+        
+        .leaderboard-info {
+            flex: 1;
+        }
+        
+        .leaderboard-name {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .leaderboard-points {
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+        
+        .leaderboard-points i {
+            color: gold;
+            margin-right: 5px;
+        }
+        
+        /* Activity Feed */
+        .activity-feed {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light-bg);
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-color);
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-text {
+            margin-bottom: 5px;
+        }
+        
+        .activity-time {
+            font-size: 0.8rem;
+            color: var(--light-text);
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar and Navigation (same as previous pages) -->
+    <!-- ... -->
+
+    <!-- Community Hero Section -->
+    <section class="community-hero">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 20px;">IT Community Hub</h1>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Connect, learn, and grow together with fellow IT students</p>
+        </div>
+    </section>
+
+    <!-- Community Stats -->
+    <section class="container">
+        <div class="community-stats">
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <span class="number">500+</span>
+                <span class="label">Community Members</span>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-comments"></i>
+                <span class="number">1.2k+</span>
+                <span class="label">Forum Posts</span>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-code"></i>
+                <span class="number">150+</span>
+                <span class="label">Challenges Solved</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Community Grid -->
+    <section class="container" style="margin-bottom: 60px;">
+        <div class="community-grid">
+            <!-- Left Column - Forum and Challenges -->
+            <div>
+                <!-- Discussion Forum -->
+                <div class="forum-section">
+                    <div class="forum-header">
+                        <h2><i class="fas fa-comments" style="color: var(--secondary-color); margin-right: 10px;"></i> Discussion Forum</h2>
+                        <button class="new-topic-btn" onclick="openNewTopicModal()"><i class="fas fa-plus"></i> New Topic</button>
+                    </div>
+                    
+                    <div class="forum-categories">
+                        <span class="forum-cat active">All Topics</span>
+                        <span class="forum-cat">Programming</span>
+                        <span class="forum-cat">Career Advice</span>
+                        <span class="forum-cat">Projects</span>
+                        <span class="forum-cat">General</span>
+                    </div>
+                    
+                    <ul class="topic-list">
+                        <li class="topic-item">
+                            <img src="../assets/images/avatars/user1.jpg" alt="Avatar" class="topic-avatar">
+                            <div class="topic-content">
+                                <div class="topic-title">How to start with React.js?</div>
+                                <div class="topic-meta">
+                                    <span><i class="fas fa-user"></i> John Doe</span>
+                                    <span><i class="fas fa-clock"></i> 2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="topic-stats">
+                                <span><i class="fas fa-comment"></i> 12 replies</span>
+                                <span><i class="fas fa-eye"></i> 156 views</span>
+                            </div>
+                            <div class="topic-last-reply">
+                                <div>Last reply</div>
+                                <small>5 min ago</small>
+                            </div>
+                        </li>
+                        
+                        <li class="topic-item">
+                            <img src="../assets/images/avatars/user2.jpg" alt="Avatar" class="topic-avatar">
+                            <div class="topic-content">
+                                <div class="topic-title">Internship interview tips needed</div>
+                                <div class="topic-meta">
+                                    <span><i class="fas fa-user"></i> Jane Smith</span>
+                                    <span><i class="fas fa-clock"></i> 5 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="topic-stats">
+                                <span><i class="fas fa-comment"></i> 8 replies</span>
+                                <span><i class="fas fa-eye"></i> 89 views</span>
+                            </div>
+                            <div class="topic-last-reply">
+                                <div>Last reply</div>
+                                <small>1 hour ago</small>
+                            </div>
+                        </li>
+                        
+                        <li class="topic-item">
+                            <img src="../assets/images/avatars/user3.jpg" alt="Avatar" class="topic-avatar">
+                            <div class="topic-content">
+                                <div class="topic-title">Best resources for learning Python?</div>
+                                <div class="topic-meta">
+                                    <span><i class="fas fa-user"></i> Peter Okello</span>
+                                    <span><i class="fas fa-clock"></i> Yesterday</span>
+                                </div>
+                            </div>
+                            <div class="topic-stats">
+                                <span><i class="fas fa-comment"></i> 15 replies</span>
+                                <span><i class="fas fa-eye"></i> 234 views</span>
+                            </div>
+                            <div class="topic-last-reply">
+                                <div>Last reply</div>
+                                <small>3 hours ago</small>
+                            </div>
+                        </li>
+                        
+                        <li class="topic-item">
+                            <img src="../assets/images/avatars/user4.jpg" alt="Avatar" class="topic-avatar">
+                            <div class="topic-content">
+                                <div class="topic-title">Group project for final year</div>
+                                <div class="topic-meta">
+                                    <span><i class="fas fa-user"></i> Grace Achieng</span>
+                                    <span><i class="fas fa-clock"></i> 2 days ago</span>
+                                </div>
+                            </div>
+                            <div class="topic-stats">
+                                <span><i class="fas fa-comment"></i> 6 replies</span>
+                                <span><i class="fas fa-eye"></i> 67 views</span>
+                            </div>
+                            <div class="topic-last-reply">
+                                <div>Last reply</div>
+                                <small>1 day ago</small>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="#" style="color: var(--secondary-color);">View All Topics →</a>
+                    </div>
+                </div>
+
+                <!-- Coding Challenges -->
+                <div class="challenges-section">
+                    <h2 style="margin-bottom: 20px;"><i class="fas fa-code" style="color: var(--secondary-color); margin-right: 10px;"></i> Weekly Coding Challenges</h2>
+                    
+                    <div class="challenge-card">
+                        <div class="challenge-header">
+                            <span class="challenge-difficulty difficulty-easy">Easy</span>
+                            <span><i class="fas fa-trophy"></i> 50 points</span>
+                        </div>
+                        <h3 class="challenge-title">Reverse a String</h3>
+                        <p>Write a function that reverses a string. The input string is given as an array of characters.</p>
+                        <div class="challenge-meta">
+                            <span><i class="fas fa-users"></i> 45 submissions</span>
+                            <span><i class="fas fa-clock"></i> 3 days left</span>
+                        </div>
+                        <a href="#" class="challenge-btn">Solve Challenge</a>
+                    </div>
+                    
+                    <div class="challenge-card">
+                        <div class="challenge-header">
+                            <span class="challenge-difficulty difficulty-medium">Medium</span>
+                            <span><i class="fas fa-trophy"></i> 100 points</span>
+                        </div>
+                        <h3 class="challenge-title">Valid Parentheses</h3>
+                        <p>Given a string containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.</p>
+                        <div class="challenge-meta">
+                            <span><i class="fas fa-users"></i> 32 submissions</span>
+                            <span><i class="fas fa-clock"></i> 5 days left</span>
+                        </div>
+                        <a href="#" class="challenge-btn">Solve Challenge</a>
+                    </div>
+                    
+                    <div class="challenge-card">
+                        <div class="challenge-header">
+                            <span class="challenge-difficulty difficulty-hard">Hard</span>
+                            <span><i class="fas fa-trophy"></i> 200 points</span>
+                        </div>
+                        <h3 class="challenge-title">LRU Cache</h3>
+                        <p>Design and implement a data structure for Least Recently Used (LRU) cache.</p>
+                        <div class="challenge-meta">
+                            <span><i class="fas fa-users"></i> 12 submissions</span>
+                            <span><i class="fas fa-clock"></i> 7 days left</span>
+                        </div>
+                        <a href="#" class="challenge-btn">Solve Challenge</a>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="#" style="color: var(--secondary-color);">View All Challenges →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Resource Sharing and Leaderboard -->
+            <div>
+                <!-- Resource Sharing -->
+                <div class="resources-section">
+                    <h2 style="margin-bottom: 20px;"><i class="fas fa-share-alt" style="color: var(--secondary-color); margin-right: 10px;"></i> Shared Resources</h2>
+                    
+                    <div class="resource-share-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="resource-info">
+                            <div class="resource-title">Python Cheat Sheet.pdf</div>
+                            <div class="resource-meta">
+                                <span>Shared by: John</span> • <span>2 hours ago</span>
+                            </div>
+                        </div>
+                        <a href="#" class="resource-download"><i class="fas fa-download"></i></a>
+                    </div>
+                    
+                    <div class="resource-share-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-file-zipper"></i>
+                        </div>
+                        <div class="resource-info">
+                            <div class="resource-title">React Project Template.zip</div>
+                            <div class="resource-meta">
+                                <span>Shared by: Sarah</span> • <span>5 hours ago</span>
+                            </div>
+                        </div>
+                        <a href="#" class="resource-download"><i class="fas fa-download"></i></a>
+                    </div>
+                    
+                    <div class="resource-share-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="resource-info">
+                            <div class="resource-title">UI Design Resources.psd</div>
+                            <div class="resource-meta">
+                                <span>Shared by: Mike</span> • <span>Yesterday</span>
+                            </div>
+                        </div>
+                        <a href="#" class="resource-download"><i class="fas fa-download"></i></a>
+                    </div>
+                    
+                    <div class="resource-share-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-file-code"></i>
+                        </div>
+                        <div class="resource-info">
+                            <div class="resource-title">JavaScript Algorithms.js</div>
+                            <div class="resource-meta">
+                                <span>Shared by: Grace</span> • <span>2 days ago</span>
+                            </div>
+                        </div>
+                        <a href="#" class="resource-download"><i class="fas fa-download"></i></a>
+                    </div>
+                    
+                    <button class="share-resource-btn" onclick="openShareResourceModal()">
+                        <i class="fas fa-upload"></i> Share a Resource
+                    </button>
+                </div>
+
+                <!-- Leaderboard -->
+                <div class="leaderboard-section" style="margin-top: 30px;">
+                    <h2 style="margin-bottom: 20px;"><i class="fas fa-trophy" style="color: gold; margin-right: 10px;"></i> Top Contributors</h2>
+                    
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">1</div>
+                        <img src="../assets/images/avatars/user1.jpg" alt="Avatar" class="leaderboard-avatar">
+                        <div class="leaderboard-info">
+                            <div class="leaderboard-name">John Doe</div>
+                            <div class="leaderboard-points"><i class="fas fa-star"></i> 2,450 points</div>
+                        </div>
+                    </div>
+                    
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">2</div>
+                        <img src="../assets/images/avatars/user2.jpg" alt="Avatar" class="leaderboard-avatar">
+                        <div class="leaderboard-info">
+                            <div class="leaderboard-name">Jane Smith</div>
+                            <div class="leaderboard-points"><i class="fas fa-star"></i> 2,120 points</div>
+                        </div>
+                    </div>
+                    
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">3</div>
+                        <img src="../assets/images/avatars/user3.jpg" alt="Avatar" class="leaderboard-avatar">
+                        <div class="leaderboard-info">
+                            <div class="leaderboard-name">Peter Okello</div>
+                            <div class="leaderboard-points"><i class="fas fa-star"></i> 1,890 points</div>
+                        </div>
+                    </div>
+                    
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">4</div>
+                        <img src="../assets/images/avatars/user4.jpg" alt="Avatar" class="leaderboard-avatar">
+                        <div class="leaderboard-info">
+                            <div class="leaderboard-name">Grace Achieng</div>
+                            <div class="leaderboard-points"><i class="fas fa-star"></i> 1,560 points</div>
+                        </div>
+                    </div>
+                    
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">5</div>
+                        <img src="../assets/images/avatars/user5.jpg" alt="Avatar" class="leaderboard-avatar">
+                        <div class="leaderboard-info">
+                            <div class="leaderboard-name">Michael Ochieng</div>
+                            <div class="leaderboard-points"><i class="fas fa-star"></i> 1,340 points</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Feed -->
+                <div class="activity-feed">
+                    <h3 style="margin-bottom: 20px;"><i class="fas fa-rss" style="color: var(--secondary-color); margin-right: 10px;"></i> Recent Activity</h3>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text"><strong>John</strong> solved a coding challenge</div>
+                            <div class="activity-time">5 minutes ago</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-comment"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text"><strong>Sarah</strong> replied to a forum topic</div>
+                            <div class="activity-time">15 minutes ago</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text"><strong>Mike</strong> shared a resource</div>
+                            <div class="activity-time">1 hour ago</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text"><strong>Grace</strong> joined the community</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Topic Modal -->
+    <div id="newTopicModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close" onclick="closeNewTopicModal()">&times;</span>
+            <h2 style="margin-bottom: 20px; color: var(--primary-color);">Create New Topic</h2>
+            <form onsubmit="handleNewTopic(event)">
+                <div class="form-group">
+                    <label>Topic Title</label>
+                    <input type="text" placeholder="e.g., How to learn React?" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select required>
+                        <option value="programming">Programming</option>
+                        <option value="career">Career Advice</option>
+                        <option value="projects">Projects</option>
+                        <option value="general">General Discussion</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea rows="6" placeholder="Write your topic content here..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Tags (comma separated)</label>
+                    <input type="text" placeholder="e.g., python, beginner, help">
+                </div>
+                <button type="submit" class="btn-submit">Post Topic</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Share Resource Modal -->
+    <div id="shareResourceModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close" onclick="closeShareResourceModal()">&times;</span>
+            <h2 style="margin-bottom: 20px; color: var(--primary-color);">Share a Resource</h2>
+            <form onsubmit="handleShareResource(event)">
+                <div class="form-group">
+                    <label>Resource Title</label>
+                    <input type="text" placeholder="e.g., Python Cheat Sheet" required>
+                </div>
+                <div class="form-group">
+                    <label>Resource Type</label>
+                    <select required>
+                        <option value="pdf">PDF Document</option>
+                        <option value="code">Code File</option>
+                        <option value="template">Template</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea rows="3" placeholder="Brief description of the resource..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Upload File</label>
+                    <input type="file" required>
+                </div>
+                <div class="form-group">
+                    <label>Tags (comma separated)</label>
+                    <input type="text" placeholder="e.g., python, tutorial, beginner">
+                </div>
+                <button type="submit" class="btn-submit">Share Resource</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer (same as index.html) -->
+    <footer>
+        <!-- ... footer content ... -->
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function openNewTopicModal() {
+            document.getElementById('newTopicModal').style.display = 'block';
+        }
+        
+        function closeNewTopicModal() {
+            document.getElementById('newTopicModal').style.display = 'none';
+        }
+        
+        function openShareResourceModal() {
+            document.getElementById('shareResourceModal').style.display = 'block';
+        }
+        
+        function closeShareResourceModal() {
+            document.getElementById('shareResourceModal').style.display = 'none';
+        }
+        
+        function handleNewTopic(e) {
+            e.preventDefault();
+            window.bugemaIT.showAlert('Your topic has been posted successfully!', 'success');
+            setTimeout(() => {
+                closeNewTopicModal();
+            }, 2000);
+        }
+        
+        function handleShareResource(e) {
+            e.preventDefault();
+            window.bugemaIT.showAlert('Resource shared successfully! Thank you for contributing.', 'success');
+            setTimeout(() => {
+                closeShareResourceModal();
+            }, 2000);
+        }
+        
+        // Forum category switching
+        document.querySelectorAll('.forum-cat').forEach(cat => {
+            cat.addEventListener('click', function() {
+                document.querySelectorAll('.forum-cat').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                window.bugemaIT.showAlert(`Showing ${this.textContent} topics`, 'info');
+            });
+        });
+        
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const topicModal = document.getElementById('newTopicModal');
+            const resourceModal = document.getElementById('shareResourceModal');
+            if (event.target == topicModal) {
+                closeNewTopicModal();
+            }
+            if (event.target == resourceModal) {
+                closeShareResourceModal();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff & Lecturers - Bugema University IT Department</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Additional styles for staff page */
+        .staff-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 25px;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .staff-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .staff-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .staff-image {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .staff-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .staff-card:hover .staff-image img {
+            transform: scale(1.1);
+        }
+        
+        .staff-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .staff-card:hover .staff-overlay {
+            opacity: 1;
+        }
+        
+        .staff-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .staff-social a {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .staff-social a:hover {
+            background: white;
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .staff-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .staff-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .staff-title {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .staff-department {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .office-hours {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .office-hours i {
+            color: var(--secondary-color);
+            margin-right: 5px;
+        }
+        
+        .office-hours p {
+            margin: 5px 0;
+        }
+        
+        .view-profile {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .view-profile:hover {
+            color: var(--primary-color);
+        }
+        
+        .head-of-department {
+            border: 3px solid gold;
+            position: relative;
+        }
+        
+        .hod-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: gold;
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> +256-XXX-XXX-XXX</span>
+                <span><i class="fas fa-envelope"></i> it@bugemauniv.ac.ug</span>
+            </div>
+            <div class="student-links">
+                <a href="students.html"><i class="fas fa-user-graduate"></i> Student Portal</a>
+                <a href="helpdesk.html"><i class="fas fa-headset"></i> Help Desk</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="../assets/images/logo.png" alt="Bugema University Logo">
+                <span>IT Department</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="about.html">About <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about.html#department">About IT Department</a></li>
+                        <li><a href="about.html#mission">Mission & Vision</a></li>
+                        <li><a href="about.html#programs">Programs Offered</a></li>
+                        <li><a href="about.html#achievements">Department Achievements</a></li>
+                    </ul>
+                </li>
+                <li><a href="staff.html" class="active">Staff & Lecturers</a></li>
+                <li><a href="students.html">Students</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="clubs.html">IT Clubs</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="opportunities.html">Opportunities</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="#" class="btn-login" onclick="openModal('login')">Login</a>
+                <a href="#" class="btn-register" onclick="openModal('register')">Register</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 60px 0; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 15px;">Our Staff & Lecturers</h1>
+            <div class="breadcrumb">
+                <a href="../index.html" style="color: white; opacity: 0.8;">Home</a> <span style="color: white;">/</span> <span style="color: white;">Staff & Lecturers</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Department Introduction -->
+    <section class="department-intro" style="padding: 60px 0; background: var(--light-bg);">
+        <div class="container">
+            <div class="intro-content" style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <h2 style="color: var(--primary-color); margin-bottom: 20px;">Meet Our Dedicated Team</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8;">Our department is proud to have a team of highly qualified and experienced lecturers who are committed to excellence in teaching, research, and mentorship. Get to know the people who will guide you through your academic journey.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Filters -->
+    <section class="staff-filters-section" style="padding: 40px 0;">
+        <div class="container">
+            <div class="staff-filters">
+                <button class="filter-btn active" data-filter="all">All Staff</button>
+                <button class="filter-btn" data-filter="lecturer">Lecturers</button>
+                <button class="filter-btn" data-filter="hod">Head of Department</button>
+                <button class="filter-btn" data-filter="assistant">Teaching Assistants</button>
+                <button class="filter-btn" data-filter="technical">Technical Staff</button>
+            </div>
+
+            <!-- Staff Grid -->
+            <div class="staff-grid">
+                <!-- Head of Department -->
+                <div class="staff-card head-of-department" data-category="hod lecturer">
+                    <div class="hod-badge">Head of Department</div>
+                    <div class="staff-image">
+                        <img src="../assets/IMG_3817.JPG" alt="Dr. John Mukasa">
+                        <div class="staff-overlay">
+                            <div class="staff-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="staff-info">
+                        <h3>Dr. John Mukasa</h3>
+                        <p class="staff-title">Head of Department, Associate Professor</p>
+                        <p class="staff-department">PhD in Computer Science (Makerere University)</p>
+                        <p><i class="fas fa-book-open"></i> Research: Artificial Intelligence, Machine Learning</p>
+                        <div class="office-hours">
+                            <i class="fas fa-clock"></i> Office Hours: Mon & Wed 10:00 AM - 12:00 PM
+                            <p><i class="fas fa-map-marker-alt"></i> Office: IT Building, Room 201</p>
+                        </div>
+                        <a href="lecturer-profile.html?id=1" class="view-profile">View Full Profile →</a>
+                    </div>
+                </div>
+
+                <!-- Senior Lecturers -->
+                <div class="staff-card" data-category="lecturer">
+                    <div class="staff-image">
+                        <img src="../assets/images/staff/lecturer1.jpg" alt="Prof. Sarah Namutebi">
+                        <div class="staff-overlay">
+                            <div class="staff-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="staff-info">
+                        <h3>Prof. Sarah Namutebi</h3>
+                        <p class="staff-title">Professor of Cybersecurity</p>
+                        <p class="staff-department">PhD in Cybersecurity (University of Cape Town)</p>
+                        <p><i class="fas fa-book-open"></i> Courses: Network Security, Ethical Hacking</p>
+                        <div class="office-hours">
+                            <i class="fas fa-clock"></i> Office Hours: Tue & Thu 2:00 PM - 4:00 PM
+                            <p><i class="fas fa-map-marker-alt"></i> Office: IT Building, Room 305</p>
+                        </div>
+                        <a href="lecturer-profile.html?id=2" class="view-profile">View Full Profile →</a>
+                    </div>
+                </div>
+
+                <div class="staff-card" data-category="lecturer">
+                    <div class="staff-image">
+                        <img src="../assets/images/staff/lecturer2.jpg" alt="Dr. Robert Kato">
+                        <div class="staff-overlay">
+                            <div class="staff-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-github"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="staff-info">
+                        <h3>Dr. Robert Kato</h3>
+                        <p class="staff-title">Senior Lecturer, Software Engineering</p>
+                        <p class="staff-department">PhD in Software Engineering (University of Nairobi)</p>
+                        <p><i class="fas fa-book-open"></i> Courses: Web Development, Mobile Programming</p>
+                        <div class="office-hours">
+                            <i class="fas fa-clock"></i> Office Hours: Mon & Fri 9:00 AM - 11:00 AM
+                            <p><i class="fas fa-map-marker-alt"></i> Office: IT Building, Room 108</p>
+                        </div>
+                        <a href="lecturer-profile.html?id=3" class="view-profile">View Full Profile →</a>
+                    </div>
+                </div>
+
+                <div class="staff-card" data-category="lecturer">
+                    <div class="staff-image">
+                        <img src="../assets/images/staff/lecturer3.jpg" alt="Dr. Grace Auma">
+                        <div class="staff-overlay">
+                            <div class="staff-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-researchgate"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="staff-info">
+                        <h3>Dr. Grace Auma</h3>
+                        <p class="staff-title">Senior Lecturer, Database Systems</p>
+                        <p class="staff-department">PhD in Information Systems (University of Dar es Salaam)</p>
+                        <p><i class="fas fa-book-open"></i> Courses: Database Design, Big Data Analytics</p>
+                        <div class="office-hours">
+                            <i class="fas fa-clock"></i> Office Hours: Wed & Thu 1:00 PM - 3:00 PM
+                            <p><i class="fas fa-map-marker-alt"></i> Office: IT Building, Room 212</p>
+                        </div>
+                        <a href="lecturer-profile.html?id=4" class="view-profile">View Full Profile →</a>
+                    </div>
+                </div>
+
+                <!-- Teaching Assistants -->
+                <div class="staff-card" data-category="assistant">
+                    <div class="staff-image">
+                        <img src="../assets/images/staff/ta1.jpg" alt="Michael Okello">
+                        <div class="staff-overlay">
+                            <div class="staff-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-github"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="staff-info">
+                        <h3>Michael Okello</h3>
+                        <p class="staff-title">Teaching Assistant</p>
+                        <p class="staff-department">MSc in Computer Science (ongoing)</p>
+                        <p><i class="fas fa-book-open"></i> Assisting: Programming Fundamentals</p>
+                        <div class="office-hours">
+                            <i class="fas fa-clock"></i> Lab Hours: Mon, Wed, Fri 2:00 PM - 5:00 PM
+                            <p><i class="fas fa-map-marker-alt"></i> Lab: IT Lab 102</p>
+                        </div>
+                        <a href="lecturer-profile.html?id=5" class="view-profile">View Profile →</a>
+                    </div>
+                </div>
+
+                <div class="staff-card" data-category="assistant">
+                    <div class="staff-image">
+                        <img src="../assets/images/staff/ta2.jpg" alt="Esther Nakato">
+                        <div class="staff-overlay">
+                            <div class="staff-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="staff-info">
+                        <h3>Esther Nakato</h3>
+                        <p class="staff-title">Teaching Assistant</p>
+                        <p class="staff-department">MSc in Information Technology (ongoing)</p>
+                        <p><i class="fas fa-book-open"></i> Assisting: Web Development</p>
+                        <div class="office-hours">
+                            <i class="fas fa-clock"></i> Lab Hours: Tue & Thu 10:00 AM - 1:00 PM
+                            <p><i class="fas fa-map-marker-alt"></i> Lab: IT Lab 103</p>
+                        </div>
+                        <a href="lecturer-profile.html?id=6" class="view-profile">View Profile →</a>
+                    </div>
+                </div>
+
+                <!-- Technical Staff -->
+                <div class="staff-card" data-category="technical">
+                    <div class="staff-image">
+                        <img src="../assets/images/staff/tech1.jpg" alt="David Ssewava">
+                        <div class="staff-overlay">
+                            <div class="staff-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="staff-info">
+                        <h3>David Ssewava</h3>
+                        <p class="staff-title">IT Lab Technician</p>
+                        <p class="staff-department">Diploma in Computer Engineering</p>
+                        <p><i class="fas fa-tools"></i> Hardware & Network Support</p>
+                        <div class="office-hours">
+                            <i class="fas fa-clock"></i> Available: Mon-Fri 8:00 AM - 5:00 PM
+                            <p><i class="fas fa-map-marker-alt"></i> Lab: IT Lab 101</p>
+                        </div>
+                        <a href="staff-profile.html?id=7" class="view-profile">View Profile →</a>
+                    </div>
+                </div>
+
+                <div class="staff-card" data-category="technical">
+                    <div class="staff-image">
+                        <img src="../assets/images/staff/tech2.jpg" alt="Josephine Adong">
+                        <div class="staff-overlay">
+                            <div class="staff-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="staff-info">
+                        <h3>Josephine Adong</h3>
+                        <p class="staff-title">Systems Administrator</p>
+                        <p class="staff-department">BSc in Information Technology</p>
+                        <p><i class="fas fa-server"></i> Network & Server Management</p>
+                        <div class="office-hours">
+                            <i class="fas fa-clock"></i> Available: Mon-Fri 9:00 AM - 6:00 PM
+                            <p><i class="fas fa-map-marker-alt"></i> Office: Server Room, Ground Floor</p>
+                        </div>
+                        <a href="staff-profile.html?id=8" class="view-profile">View Profile →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Office Hours Schedule -->
+    <section class="office-hours-schedule" style="padding: 60px 0; background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title">Weekly Office Hours Schedule</h2>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden;">
+                    <thead>
+                        <tr style="background: var(--primary-color); color: white;">
+                            <th style="padding: 15px; text-align: left;">Lecturer</th>
+                            <th style="padding: 15px; text-align: left;">Monday</th>
+                            <th style="padding: 15px; text-align: left;">Tuesday</th>
+                            <th style="padding: 15px; text-align: left;">Wednesday</th>
+                            <th style="padding: 15px; text-align: left;">Thursday</th>
+                            <th style="padding: 15px; text-align: left;">Friday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--light-bg);">
+                            <td style="padding: 15px;">Dr. John Mukasa</td>
+                            <td style="padding: 15px;">10:00 AM - 12:00 PM</td>
+                            <td style="padding: 15px;">-</td>
+                            <td style="padding: 15px;">10:00 AM - 12:00 PM</td>
+                            <td style="padding: 15px;">-</td>
+                            <td style="padding: 15px;">-</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--light-bg);">
+                            <td style="padding: 15px;">Prof. Sarah Namutebi</td>
+                            <td style="padding: 15px;">-</td>
+                            <td style="padding: 15px;">2:00 PM - 4:00 PM</td>
+                            <td style="padding: 15px;">-</td>
+                            <td style="padding: 15px;">2:00 PM - 4:00 PM</td>
+                            <td style="padding: 15px;">-</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--light-bg);">
+                            <td style="padding: 15px;">Dr. Robert Kato</td>
+                            <td style="padding: 15px;">9:00 AM - 11:00 AM</td>
+                            <td style="padding: 15px;">-</td>
+                            <td style="padding: 15px;">-</td>
+                            <td style="padding: 15px;">-</td>
+                            <td style="padding: 15px;">9:00 AM - 11:00 AM</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--light-bg);">
+                            <td style="padding: 15px;">Dr. Grace Auma</td>
+                            <td style="padding: 15px;">-</td>
+                            <td style="padding: 15px;">-</td>
+                            <td style="padding: 15px;">1:00 PM - 3:00 PM</td>
+                            <td style="padding: 15px;">1:00 PM - 3:00 PM</td>
+                            <td style="padding: 15px;">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Statistics -->
+    <section class="staff-stats" style="padding: 60px 0;">
+        <div class="container">
+            <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center;">
+                <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: var(--shadow);">
+                    <i class="fas fa-user-tie" style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 15px;"></i>
+                    <h3 style="font-size: 2rem; color: var(--primary-color);">25+</h3>
+                    <p>Total Staff</p>
+                </div>
+                <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: var(--shadow);">
+                    <i class="fas fa-graduation-cap" style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 15px;"></i>
+                    <h3 style="font-size: 2rem; color: var(--primary-color);">15</h3>
+                    <p>PhD Holders</p>
+                </div>
+                <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: var(--shadow);">
+                    <i class="fas fa-chalkboard-teacher" style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 15px;"></i>
+                    <h3 style="font-size: 2rem; color: var(--primary-color);">8</h3>
+                    <p>Teaching Assistants</p>
+                </div>
+                <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: var(--shadow);">
+                    <i class="fas fa-tools" style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 15px;"></i>
+                    <h3 style="font-size: 2rem; color: var(--primary-color);">5</h3>
+                    <p>Technical Staff</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Our Team -->
+    <section class="join-team" style="padding: 60px 0; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Join Our Faculty</h2>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px;">We're always looking for passionate educators and researchers to join our team. Check out current openings or send us your application.</p>
+            <a href="opportunities.html?type=job" style="display: inline-block; padding: 15px 40px; background: white; color: var(--primary-color); text-decoration: none; border-radius: 5px; font-weight: 600; transition: var(--transition);">View Open Positions</a>
+        </div>
+    </section>
+
+    <!-- Footer (same as index.html) -->
+    <footer>
+        <!-- ... footer content ... -->
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <!-- ... modal content ... -->
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Staff filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const staffCards = document.querySelectorAll('.staff-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active button
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const filterValue = this.dataset.filter;
+
+                    // Filter cards
+                    staffCards.forEach(card => {
+                        if (filterValue === 'all' || card.dataset.category.includes(filterValue)) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1)';
+                            }, 50);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Desk - Bugema University IT Department</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .helpdesk-hero {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .helpdesk-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .submit-ticket-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .track-ticket-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--light-bg);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+        
+        .priority-high {
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .priority-medium {
+            border-left: 4px solid #f39c12;
+        }
+        
+        .priority-low {
+            border-left: 4px solid #27ae60;
+        }
+        
+        .ticket-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-open {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .status-progress {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .status-resolved {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .ticket-history {
+            margin-top: 30px;
+        }
+        
+        .ticket-item {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .ticket-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .ticket-meta {
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+        
+        .ticket-meta i {
+            color: var(--secondary-color);
+            margin-right: 5px;
+        }
+        
+        .faq-section {
+            margin-top: 50px;
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .faq-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .faq-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .faq-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .faq-item h3 i {
+            color: var(--secondary-color);
+        }
+        
+        .faq-item p {
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+        
+        .contact-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 50px 0;
+        }
+        
+        .contact-option {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .contact-option:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-option i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .contact-option h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .contact-option p {
+            color: var(--light-text);
+        }
+        
+        .live-chat-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 100;
+        }
+        
+        .live-chat-btn:hover {
+            background: var(--primary-color);
+            transform: scale(1.05);
+        }
+        
+        .knowledge-base {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 60px 0;
+            margin-top: 50px;
+            border-radius: 15px;
+        }
+        
+        .search-knowledge {
+            display: flex;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+        
+        .search-knowledge input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-size: 1rem;
+        }
+        
+        .search-knowledge button {
+            padding: 15px 30px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .search-knowledge button:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* Page Header Style */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .breadcrumb {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> +256-XXX-XXX-XXX</span>
+                <span><i class="fas fa-envelope"></i> it@bugemauniv.ac.ug</span>
+            </div>
+            <div class="student-links">
+                <a href="students.html"><i class="fas fa-user-graduate"></i> Student Portal</a>
+                <a href="helpdesk.html"><i class="fas fa-headset"></i> Help Desk</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="../assets/images/logo.png" alt="Bugema University Logo">
+                <span>IT Department</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="about.html">About <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about.html#department">About IT Department</a></li>
+                        <li><a href="about.html#mission">Mission & Vision</a></li>
+                        <li><a href="about.html#programs">Programs Offered</a></li>
+                        <li><a href="about.html#achievements">Department Achievements</a></li>
+                    </ul>
+                </li>
+                <li><a href="staff.html">Staff & Lecturers</a></li>
+                <li><a href="students.html">Students</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="clubs.html">IT Clubs</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="opportunities.html">Opportunities</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="helpdesk.html" class="active">Help Desk</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="#" class="btn-login" onclick="openModal('login')">Login</a>
+                <a href="#" class="btn-register" onclick="openModal('register')">Register</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>IT Help Desk</h1>
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> / <span>Help Desk</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Options -->
+    <section class="container">
+        <div class="contact-options">
+            <div class="contact-option">
+                <i class="fas fa-phone-alt"></i>
+                <h3>Call Us</h3>
+                <p>+256-XXX-XXX-XXX</p>
+                <p>Mon-Fri, 8am-5pm</p>
+            </div>
+            <div class="contact-option">
+                <i class="fas fa-envelope"></i>
+                <h3>Email Us</h3>
+                <p>helpdesk@bugemauniv.ac.ug</p>
+                <p>24hr response time</p>
+            </div>
+            <div class="contact-option">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Visit Us</h3>
+                <p>IT Building, Room 001</p>
+                <p>Ground Floor</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Help Desk Content -->
+    <section class="container">
+        <div class="helpdesk-container">
+            <!-- Submit Ticket Section -->
+            <div class="submit-ticket-section">
+                <h2 style="color: var(--primary-color); margin-bottom: 30px;"><i class="fas fa-ticket-alt" style="color: var(--secondary-color); margin-right: 10px;"></i> Submit an IT Issue</h2>
+                
+                <form onsubmit="handleTicketSubmit(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Student/Staff ID</label>
+                        <input type="text" placeholder="Enter your ID number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Issue Category</label>
+                        <select required>
+                            <option value="">Select category</option>
+                            <option value="network">Network/Internet</option>
+                            <option value="hardware">Hardware Issue</option>
+                            <option value="software">Software Problem</option>
+                            <option value="account">Account/Login Issue</option>
+                            <option value="email">Email Problem</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <select required>
+                            <option value="low">Low - General inquiry</option>
+                            <option value="medium">Medium - Affects work</option>
+                            <option value="high">High - Critical issue</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Issue Title</label>
+                        <input type="text" placeholder="Brief summary of the issue" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Detailed Description</label>
+                        <textarea rows="5" placeholder="Please provide detailed information about the issue..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Attach Screenshots (Optional)</label>
+                        <input type="file" multiple accept="image/*">
+                    </div>
+                    
+                    <button type="submit" class="btn-submit" style="width: 100%;">Submit Ticket</button>
+                </form>
+            </div>
+
+            <!-- Track Ticket Section -->
+            <div class="track-ticket-section">
+                <h2 style="color: var(--primary-color); margin-bottom: 30px;"><i class="fas fa-search" style="color: var(--secondary-color); margin-right: 10px;"></i> Track Your Ticket</h2>
+                
+                <div style="display: flex; gap: 10px; margin-bottom: 30px;">
+                    <input type="text" placeholder="Enter Ticket ID" style="flex: 1; padding: 12px; border: 2px solid var(--light-bg); border-radius: 5px;">
+                    <button class="btn-primary" onclick="trackTicket()">Track</button>
+                </div>
+                
+                <div class="ticket-history">
+                    <h3 style="margin-bottom: 20px;">Recent Tickets</h3>
+                    
+                    <div class="ticket-item priority-high">
+                        <div class="ticket-info">
+                            <h4>Network Connection Issue</h4>
+                            <div class="ticket-meta">
+                                <span><i class="fas fa-hashtag"></i> TKT-2024-001</span>
+                                <span><i class="fas fa-calendar"></i> Mar 10, 2024</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="ticket-status status-progress">In Progress</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ticket-item priority-medium">
+                        <div class="ticket-info">
+                            <h4>Software Installation Request</h4>
+                            <div class="ticket-meta">
+                                <span><i class="fas fa-hashtag"></i> TKT-2024-002</span>
+                                <span><i class="fas fa-calendar"></i> Mar 8, 2024</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="ticket-status status-resolved">Resolved</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ticket-item priority-low">
+                        <div class="ticket-info">
+                            <h4>Printer Not Working</h4>
+                            <div class="ticket-meta">
+                                <span><i class="fas fa-hashtag"></i> TKT-2024-003</span>
+                                <span><i class="fas fa-calendar"></i> Mar 5, 2024</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="ticket-status status-resolved">Resolved</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ticket-item priority-high">
+                        <div class="ticket-info">
+                            <h4>Email Account Locked</h4>
+                            <div class="ticket-meta">
+                                <span><i class="fas fa-hashtag"></i> TKT-2024-004</span>
+                                <span><i class="fas fa-calendar"></i> Mar 3, 2024</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="ticket-status status-open">Open</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="#" style="color: var(--secondary-color);">View All Tickets →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        
+        <div class="faq-grid">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <h3><i class="fas fa-question-circle"></i> How do I reset my password?</h3>
+                <p style="display: none;">Go to the login page and click "Forgot Password". Enter your email address and follow the instructions sent to your email. If you don't receive the email, check your spam folder or contact the help desk.</p>
+            </div>
+            
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <h3><i class="fas fa-question-circle"></i> How to connect to campus WiFi?</h3>
+                <p style="display: none;">Select the "Bugema-WiFi" network from available networks. Use your student credentials (ID and password) to log in. If you're having trouble, ensure your device is compatible or visit the IT lab for assistance.</p>
+            </div>
+            
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <h3><i class="fas fa-question-circle"></i> How to access lab computers?</h3>
+                <p style="display: none;">Lab computers are available during working hours (8am-5pm). Use your student ID to log in. If you need after-hours access, request permission from your lecturer or the HOD.</p>
+            </div>
+            
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <h3><i class="fas fa-question-circle"></i> Software installation requests?</h3>
+                <p style="display: none;">Submit a ticket through the help desk with the software name and reason for installation. Academic software will be prioritized. Personal software installations are not supported.</p>
+            </div>
+            
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <h3><i class="fas fa-question-circle"></i> Printing services available?</h3>
+                <p style="display: none;">Printing services are available in the IT lab. Cost: 200 UGX per page (black & white), 500 UGX (color). Load printing credits at the finance office.</p>
+            </div>
+            
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <h3><i class="fas fa-question-circle"></i> How to access online library?</h3>
+                <p style="display: none;">Visit library.bugemauniv.ac.ug and log in with your student credentials. You'll have access to e-books, journals, and research papers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Knowledge Base -->
+    <section class="knowledge-base">
+        <div class="container" style="text-align: center;">
+            <h2 style="font-size: 2rem; margin-bottom: 20px;">Knowledge Base</h2>
+            <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Search our knowledge base for solutions to common problems</p>
+            
+            <div class="search-knowledge">
+                <input type="text" placeholder="Search for solutions...">
+                <button onclick="searchKnowledge()"><i class="fas fa-search"></i> Search</button>
+            </div>
+            
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 30px;">
+                <span style="background: rgba(255,255,255,0.2); padding: 8px 20px; border-radius: 20px;">Password Reset</span>
+                <span style="background: rgba(255,255,255,0.2); padding: 8px 20px; border-radius: 20px;">WiFi Setup</span>
+                <span style="background: rgba(255,255,255,0.2); padding: 8px 20px; border-radius: 20px;">Email Configuration</span>
+                <span style="background: rgba(255,255,255,0.2); padding: 8px 20px; border-radius: 20px;">Software Install</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Chat Button -->
+    <div class="live-chat-btn" onclick="openLiveChat()">
+        <i class="fas fa-comment-dots"></i>
+        <span>Live Chat</span>
+    </div>
+
+    <!-- Live Chat Modal -->
+    <div id="liveChatModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close" onclick="closeLiveChat()">&times;</span>
+            <h2 style="margin-bottom: 20px; color: var(--primary-color);">Live Chat Support</h2>
+            <div style="height: 300px; overflow-y: auto; border: 1px solid var(--light-bg); border-radius: 10px; padding: 15px; margin-bottom: 20px;">
+                <div style="background: var(--light-bg); padding: 10px; border-radius: 10px; margin-bottom: 10px; max-width: 80%;">
+                    <strong>Support:</strong> Hello! How can I help you today?
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" placeholder="Type your message..." style="flex: 1; padding: 10px; border: 2px solid var(--light-bg); border-radius: 5px;">
+                <button style="padding: 10px 20px; background: var(--secondary-color); color: white; border: none; border-radius: 5px; cursor: pointer;">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ticket Confirmation Modal -->
+    <div id="ticketConfirmationModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 450px; text-align: center;">
+            <i class="fas fa-check-circle" style="font-size: 4rem; color: #27ae60; margin-bottom: 20px;"></i>
+            <h2 style="color: var(--primary-color); margin-bottom: 15px;">Ticket Submitted Successfully!</h2>
+            <p style="margin-bottom: 20px;">Your ticket ID is: <strong>TKT-2024-00X</strong></p>
+            <p style="color: var(--light-text); margin-bottom: 30px;">We'll get back to you within 24 hours. You can track your ticket status using this ID.</p>
+            <button class="btn-primary" onclick="closeTicketConfirmation()">OK</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About IT Department</h4>
+                    <p>Bugema University IT Department is committed to excellence in technology education and innovation.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="staff.html">Staff</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Student Resources</h4>
+                    <ul>
+                        <li><a href="students.html">Student Portal</a></li>
+                        <li><a href="downloads.html">Downloads</a></li>
+                        <li><a href="community.html">Forum</a></li>
+                        <li><a href="helpdesk.html">Help Desk</a></li>
+                        <li><a href="opportunities.html">Opportunities</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bugema University, Uganda</li>
+                        <li><i class="fas fa-phone"></i> +256-XXX-XXX-XXX</li>
+                        <li><i class="fas fa-envelope"></i> it@bugemauniv.ac.ug</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Bugema University IT Department. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchTab('register')">Register</button>
+            </div>
+            <div id="loginForm" class="auth-form active">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="lecturer">Lecturer</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="form-options">
+                        <label>
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn-submit">Login</button>
+                </form>
+            </div>
+            <div id="registerForm" class="auth-form">
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Student ID (if student)</label>
+                        <input type="text" placeholder="Enter student ID">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="Confirm password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="lecturer">Lecturer</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function handleTicketSubmit(e) {
+            e.preventDefault();
+            document.getElementById('ticketConfirmationModal').style.display = 'block';
+        }
+        
+        function trackTicket() {
+            window.bugemaIT.showAlert('Searching for ticket...', 'info');
+        }
+        
+        function toggleFaq(element) {
+            const answer = element.querySelector('p');
+            if (answer.style.display === 'none' || !answer.style.display) {
+                answer.style.display = 'block';
+            } else {
+                answer.style.display = 'none';
+            }
+        }
+        
+        function openLiveChat() {
+            document.getElementById('liveChatModal').style.display = 'block';
+        }
+        
+        function closeLiveChat() {
+            document.getElementById('liveChatModal').style.display = 'none';
+        }
+        
+        function closeTicketConfirmation() {
+            document.getElementById('ticketConfirmationModal').style.display = 'none';
+            document.querySelector('.submit-ticket-section form').reset();
+        }
+        
+        function searchKnowledge() {
+            const query = document.querySelector('.search-knowledge input').value;
+            if (query.length > 2) {
+                window.bugemaIT.showAlert(`Searching knowledge base for: ${query}`, 'info');
+            } else {
+                window.bugemaIT.showAlert('Please enter a search term', 'error');
+            }
+        }
+        
+        // Modal functions
+        function openModal(type) {
+            document.getElementById('authModal').style.display = 'block';
+            switchTab(type);
+        }
+        
+        function closeModal() {
+            document.getElementById('authModal').style.display = 'none';
+        }
+        
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const forms = document.querySelectorAll('.auth-form');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            forms.forEach(f => f.classList.remove('active'));
+            
+            if (tab === 'login') {
+                tabs[0].classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('registerForm').classList.add('active');
+            }
+        }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            window.bugemaIT.showAlert('Login successful! Redirecting...', 'success');
+            setTimeout(() => {
+                closeModal();
+            }, 2000);
+        }
+        
+        function handleRegister(e) {
+            e.preventDefault();
+            window.bugemaIT.showAlert('Registration successful! Please check your email.', 'success');
+            setTimeout(() => {
+                closeModal();
+            }, 2000);
+        }
+        
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const liveChatModal = document.getElementById('liveChatModal');
+            const ticketModal = document.getElementById('ticketConfirmationModal');
+            const authModal = document.getElementById('authModal');
+            
+            if (event.target == liveChatModal) {
+                closeLiveChat();
+            }
+            if (event.target == ticketModal) {
+                closeTicketConfirmation();
+            }
+            if (event.target == authModal) {
+                closeModal();
+            }
+        }
+        
+        // Initialize FAQ items - set all answers to hidden initially
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.faq-item p').forEach(p => {
+                p.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

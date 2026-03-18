@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Clubs - Bugema University IT Department</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .clubs-hero {
+            background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .club-card-large {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .club-card-large:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .club-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .club-header i {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+        
+        .club-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .club-content {
+            padding: 30px;
+        }
+        
+        .club-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .club-info-item {
+            text-align: center;
+            padding: 10px;
+            background: var(--light-bg);
+            border-radius: 10px;
+        }
+        
+        .club-info-item i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .club-description {
+            color: var(--light-text);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .club-activities {
+            margin-bottom: 20px;
+        }
+        
+        .club-activities h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .club-activities ul {
+            list-style: none;
+        }
+        
+        .club-activities li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .club-activities li:before {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            color: var(--secondary-color);
+            position: absolute;
+            left: 0;
+        }
+        
+        .club-leader {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--light-bg);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .club-leader img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .leader-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .leader-info p {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        
+        .club-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid var(--light-bg);
+            border-bottom: 1px solid var(--light-bg);
+            margin-bottom: 20px;
+        }
+        
+        .club-stat {
+            text-align: center;
+        }
+        
+        .club-stat .number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .club-stat .label {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        
+        .join-btn {
+            display: block;
+            padding: 15px;
+            background: var(--secondary-color);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+        
+        .join-btn:hover {
+            background: var(--primary-color);
+        }
+        
+        .upcoming-meetings {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .meeting-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .meeting-item:last-child {
+            border-bottom: none;
+        }
+        
+        .meeting-date {
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 60px;
+        }
+        
+        .meeting-date .day {
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .meeting-date .month {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+        
+        .club-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .club-gallery img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        
+        .achievement-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: gold;
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar and Navigation (same as previous pages) -->
+    <!-- ... -->
+
+    <!-- Clubs Hero Section -->
+    <section class="clubs-hero">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 20px;">IT Clubs & Communities</h1>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Join our vibrant tech communities to learn, collaborate, and grow together</p>
+        </div>
+    </section>
+
+    <!-- Clubs Grid -->
+    <section class="clubs-section" style="padding: 60px 0;">
+        <div class="container">
+            <!-- Coding Club -->
+            <div class="club-card-large" id="coding">
+                <div class="club-header">
+                    <i class="fas fa-code"></i>
+                    <h3>Coding Club</h3>
+                    <p>Where code meets creativity</p>
+                </div>
+                <div class="club-content">
+                    <div class="club-info">
+                        <div class="club-info-item">
+                            <i class="fas fa-users"></i>
+                            <p>120+ Members</p>
+                        </div>
+                        <div class="club-info-item">
+                            <i class="fas fa-calendar"></i>
+                            <p>Every Friday, 4 PM</p>
+                        </div>
+                        <div class="club-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>IT Lab 101</p>
+                        </div>
+                        <div class="club-info-item">
+                            <i class="fas fa-trophy"></i>
+                            <p>5 Awards</p>
+                        </div>
+                    </div>
+                    
+                    <div class="club-description">
+                        <p>The Coding Club is a community of passionate programmers who love to code, learn, and build amazing projects together. We organize weekly coding sessions, hackathons, and peer programming workshops.</p>
+                    </div>
+                    
+                    <div class="club-activities">
+                        <h4>Activities:</h4>
+                        <ul>
+                            <li>Weekly coding challenges and competitions</li>
+                            <li>Peer programming and code reviews</li>
+                            <li>Workshops on latest technologies</li>
+                            <li>Hackathon participation and organization</li>
+                            <li>Open source contributions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="club-leader">
+                        <img src="../assets/images/students/leader1.jpg" alt="Club Leader">
+                        <div class="leader-info">
+                            <h4>Brian Ochieng</h4>
+                            <p>Club President, 4th Year BIT</p>
+                            <p><i class="fas fa-envelope"></i> brian.ochieng@bugemauniv.ac.ug</p>
+                        </div>
+                    </div>
+                    
+                    <div class="club-stats">
+                        <div class="club-stat">
+                            <span class="number">24</span>
+                            <span class="label">Projects</span>
+                        </div>
+                        <div class="club-stat">
+                            <span class="number">12</span>
+                            <span class="label">Workshops</span>
+                        </div>
+                        <div class="club-stat">
+                            <span class="number">3</span>
+                            <span class="label">Hackathons</span>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-badge">Hackathon Champions 2023</div>
+                    <div class="achievement-badge">Best Tech Club 2023</div>
+                    
+                    <div class="upcoming-meetings">
+                        <h4><i class="fas fa-clock"></i> Upcoming Meetings:</h4>
+                        <div class="meeting-item">
+                            <div class="meeting-date">
+                                <span class="day">15</span>
+                                <span class="month">MAR</span>
+                            </div>
+                            <div>
+                                <strong>Intro to React Hooks</strong>
+                                <p>Workshop by Dr. Robert Kato</p>
+                            </div>
+                        </div>
+                        <div class="meeting-item">
+                            <div class="meeting-date">
+                                <span class="day">22</span>
+                                <span class="month">MAR</span>
+                            </div>
+                            <div>
+                                <strong>Coding Challenge: Algorithms</strong>
+                                <p>Weekly competition</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="join-btn" onclick="joinClub('coding')"><i class="fas fa-user-plus"></i> Join Coding Club</a>
+                </div>
+            </div>
+
+            <!-- AI Club -->
+            <div class="club-card-large" id="ai">
+                <div class="club-header" style="background: linear-gradient(135deg, #3498db, #2c3e50);">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Club</h3>
+                    <p>Exploring the future of intelligence</p>
+                </div>
+                <div class="club-content">
+                    <div class="club-info">
+                        <div class="club-info-item">
+                            <i class="fas fa-users"></i>
+                            <p>85+ Members</p>
+                        </div>
+                        <div class="club-info-item">
+                            <i class="fas fa-calendar"></i>
+                            <p>Every Wednesday, 3 PM</p>
+                        </div>
+                        <div class="club-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>IT Lab 102</p>
+                        </div>
+                        <div class="club-info-item">
+                            <i class="fas fa-trophy"></i>
+                            <p>3 Awards</p>
+                        </div>
+                    </div>
+                    
+                    <div class="club-description">
+                        <p>The AI Club brings together students interested in artificial intelligence, machine learning, and data science. We explore cutting-edge AI technologies and their real-world applications.</p>
+                    </div>
+                    
+                    <div class="club-activities">
+                        <h4>Activities:</h4>
+                        <ul>
+                            <li>Machine learning study groups</li>
+                            <li>AI project development</li>
+                            <li>Guest lectures from industry experts</li>
+                            <li>Kaggle competition participation</li>
+                            <li>Research paper discussions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="club-leader">
+                        <img src="../assets/images/students/leader2.jpg" alt="Club Leader">
+                        <div class="leader-info">
+                            <h4>Grace Achieng</h4>
+                            <p>Club President, 4th Year BSCS</p>
+                            <p><i class="fas fa-envelope"></i> grace.achieng@bugemauniv.ac.ug</p>
+                        </div>
+                    </div>
+                    
+                    <div class="club-stats">
+                        <div class="club-stat">
+                            <span class="number">15</span>
+                            <span class="label">AI Projects</span>
+                        </div>
+                        <div class="club-stat">
+                            <span class="number">8</span>
+                            <span class="label">Workshops</span>
+                        </div>
+                        <div class="club-stat">
+                            <span class="number">2</span>
+                            <span class="label">Research Papers</span>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-badge">Kaggle Competition Finalists</div>
+                    
+                    <div class="upcoming-meetings">
+                        <h4><i class="fas fa-clock"></i> Upcoming Meetings:</h4>
+                        <div class="meeting-item">
+                            <div class="meeting-date">
+                                <span class="day">14</span>
+                                <span class="month">MAR</span>
+                            </div>
+                            <div>
+                                <strong>Introduction to Neural Networks</strong>
+                                <p>Workshop by Dr. John Mukasa</p>
+                            </div>
+                        </div>
+                        <div class="meeting-item">
+                            <div class="meeting-date">
+                                <span class="day">28</span>
+                                <span class="month">MAR</span>
+                            </div>
+                            <div>
+                                <strong>AI Ethics Discussion</strong>
+                                <p>Guest lecture from industry</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="join-btn" onclick="joinClub('ai')"><i class="fas fa-user-plus"></i> Join AI Club</a>
+                </div>
+            </div>
+
+            <!-- Cybersecurity Club -->
+            <div class="club-card-large" id="security">
+                <div class="club-header" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Cybersecurity Club</h3>
+                    <p>Defending the digital world</p>
+                </div>
+                <div class="club-content">
+                    <div class="club-info">
+                        <div class="club-info-item">
+                            <i class="fas fa-users"></i>
+                            <p>95+ Members</p>
+                        </div>
+                        <div class="club-info-item">
+                            <i class="fas fa-calendar"></i>
+                            <p>Every Tuesday, 2 PM</p>
+                        </div>
+                        <div class="club-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>IT Lab 103</p>
+                        </div>
+                        <div class="club-info-item">
+                            <i class="fas fa-trophy"></i>
+                            <p>4 CTF Wins</p>
+                        </div>
+                    </div>
+                    
+                    <div class="club-description">
+                        <p>The Cybersecurity Club is dedicated to promoting security awareness and developing practical skills in ethical hacking, network security, and digital forensics.</p>
+                    </div>
+                    
+                    <div class="club-activities">
+                        <h4>Activities:</h4>
+                        <ul>
+                            <li>Capture The Flag (CTF) competitions</li>
+                            <li>Ethical hacking workshops</li>
+                            <li>Security tool development</li>
+                            <li>Bug bounty program participation</li>
+                            <li>Security awareness campaigns</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="club-leader">
+                        <img src="../assets/images/students/leader3.jpg" alt="Club Leader">
+                        <div class="leader-info">
+                            <h4>Michael Okello</h4>
+                            <p>Club President, 4th Year BIT</p>
+                            <p><i class="fas fa-envelope"></i> michael.okello@bugemauniv.ac.ug</p>
+                        </div>
+                    </div>
+                    
+                    <div class="club-stats">
+                        <div class="club-stat">
+                            <span class="number">25</span>
+                            <span class="label">CTF Challenges</span>
+                        </div>
+                        <div class="club-stat">
+                            <span class="number">10</span>
+                            <span class="label">Workshops</span>
+                        </div>
+                        <div class="club-stat">
+                            <span class="number">4</span>
+                            <span class="label">Competitions</span>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-badge">National CTF Champions 2023</div>
+                    <div class="achievement-badge">Best Security Club</div>
+                    
+                    <div class="upcoming-meetings">
+                        <h4><i class="fas fa-clock"></i> Upcoming Meetings:</h4>
+                        <div class="meeting-item">
+                            <div class="meeting-date">
+                                <span class="day">13</span>
+                                <span class="month">MAR</span>
+                            </div>
+                            <div>
+                                <strong>Web Application Penetration Testing</strong>
+                                <p>Hands-on workshop</p>
+                            </div>
+                        </div>
+                        <div class="meeting-item">
+                            <div class="meeting-date">
+                                <span class="day">20</span>
+                                <span class="month">MAR</span>
+                            </div>
+                            <div>
+                                <strong>CTF Practice Session</strong>
+                                <p>Team competition practice</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="join-btn" onclick="joinClub('security')"><i class="fas fa-user-plus"></i> Join Cybersecurity Club</a>
+                </div>
+            </div>
+
+            <!-- Web Development Club -->
+            <div class="club-card-large" id="web">
+                <div class="club-header" style="background: linear-gradient(135deg, #f39c12, #d35400);">
+                    <i class="fas fa-globe"></i>
+                    <h3>Web Development Club</h3>
+                    <p>Building the web, one line at a time</p>
+                </div>
+                <div class="club-content">
+                    <div class="club-info">
+                        <div class="club-info-item">
+                            <i class="fas fa-users"></i>
+                            <p>110+ Members</p>
+                        </div>
+                        <div class="club-info-item">
+                            <i class="fas fa-calendar"></i>
+                            <p>Every Monday, 4 PM</p>
+                        </div>
+                        <div class="club-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>IT Lab 104</p>
+                        </div>
+                        <div class="club-info-item">
+                            <i class="fas fa-trophy"></i>
+                            <p>6 Projects Launched</p>
+                        </div>
+                    </div>
+                    
+                    <div class="club-description">
+                        <p>The Web Development Club focuses on modern web technologies and best practices. Members collaborate on real-world projects and learn the latest frameworks and tools.</p>
+                    </div>
+                    
+                    <div class="club-activities">
+                        <h4>Activities:</h4>
+                        <ul>
+                            <li>Frontend and backend workshops</li>
+                            <li>Real-world project development</li>
+                            <li>UI/UX design sessions</li>
+                            <li>Portfolio building</li>
+                            <li>Hackathon participation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="club-leader">
+                        <img src="../assets/images/students/leader4.jpg" alt="Club Leader">
+                        <div class="leader-info">
+                            <h4>Sarah Akello</h4>
+                            <p>Club President, 3rd Year BIT</p>
+                            <p><i class="fas fa-envelope"></i> sarah.akello@bugemauniv.ac.ug</p>
+                        </div>
+                    </div>
+                    
+                    <div class="club-stats">
+                        <div class="club-stat">
+                            <span class="number">18</span>
+                            <span class="label">Web Projects</span>
+                        </div>
+                        <div class="club-stat">
+                            <span class="number">15</span>
+                            <span class="label">Workshops</span>
+                        </div>
+                        <div class="club-stat">
+                            <span class="number">3</span>
+                            <span class="label">Live Sites</span>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-badge">Best Web App Award 2023</div>
+                    
+                    <div class="upcoming-meetings">
+                        <h4><i class="fas fa-clock"></i> Upcoming Meetings:</h4>
+                        <div class="meeting-item">
+                            <div class="meeting-date">
+                                <span class="day">12</span>
+                                <span class="month">MAR</span>
+                            </div>
+                            <div>
+                                <strong>React.js Deep Dive</strong>
+                                <p>Advanced concepts workshop</p>
+                            </div>
+                        </div>
+                        <div class="meeting-item">
+                            <div class="meeting-date">
+                                <span class="day">19</span>
+                                <span class="month">MAR</span>
+                            </div>
+                            <div>
+                                <strong>Project Collaboration Session</strong>
+                                <p>Team project work</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="join-btn" onclick="joinClub('web')"><i class="fas fa-user-plus"></i> Join Web Dev Club</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Club Benefits -->
+    <section class="club-benefits" style="padding: 60px 0; background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title">Why Join IT Clubs?</h2>
+            <div class="benefits-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px;">
+                <div style="text-align: center; padding: 30px; background: white; border-radius: 10px; box-shadow: var(--shadow);">
+                    <i class="fas fa-users" style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 20px;"></i>
+                    <h3>Network</h3>
+                    <p>Connect with like-minded peers and industry professionals</p>
+                </div>
+                <div style="text-align: center; padding: 30px; background: white; border-radius: 10px; box-shadow: var(--shadow);">
+                    <i class="fas fa-code" style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 20px;"></i>
+                    <h3>Learn</h3>
+                    <p>Gain practical skills through workshops and projects</p>
+                </div>
+                <div style="text-align: center; padding: 30px; background: white; border-radius: 10px; box-shadow: var(--shadow);">
+                    <i class="fas fa-trophy" style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 20px;"></i>
+                    <h3>Compete</h3>
+                    <p>Participate in hackathons and coding competitions</p>
+                </div>
+                <div style="text-align: center; padding: 30px; background: white; border-radius: 10px; box-shadow: var(--shadow);">
+                    <i class="fas fa-briefcase" style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 20px;"></i>
+                    <h3>Career</h3>
+                    <p>Build portfolio and get internship opportunities</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Club Registration Modal -->
+    <div id="clubRegistrationModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close" onclick="closeClubModal()">&times;</span>
+            <h2 style="margin-bottom: 20px; color: var(--primary-color);">Join Club</h2>
+            <form onsubmit="handleClubRegistration(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Student ID</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Year of Study</label>
+                    <select required>
+                        <option value="1">1st Year</option>
+                        <option value="2">2nd Year</option>
+                        <option value="3">3rd Year</option>
+                        <option value="4">4th Year</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Why do you want to join?</label>
+                    <textarea rows="3" placeholder="Tell us about your interests..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer (same as index.html) -->
+    <footer>
+        <!-- ... footer content ... -->
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let selectedClub = '';
+        
+        function joinClub(club) {
+            selectedClub = club;
+            document.getElementById('clubRegistrationModal').style.display = 'block';
+        }
+        
+        function closeClubModal() {
+            document.getElementById('clubRegistrationModal').style.display = 'none';
+        }
+        
+        function handleClubRegistration(e) {
+            e.preventDefault();
+            const clubNames = {
+                'coding': 'Coding Club',
+                'ai': 'AI Club',
+                'security': 'Cybersecurity Club',
+                'web': 'Web Development Club'
+            };
+            window.bugemaIT.showAlert(`Application submitted to ${clubNames[selectedClub]}! You will receive a confirmation email.`, 'success');
+            setTimeout(() => {
+                closeClubModal();
+            }, 2000);
+        }
+        
+        // Smooth scroll to clubs
+        if (window.location.hash) {
+            const id = window.location.hash.substring(1);
+            const element = document.getElementById(id);
+            if (element) {
+                setTimeout(() => {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }, 500);
+            }
+        }
+    </script>
+</body>
+</html>

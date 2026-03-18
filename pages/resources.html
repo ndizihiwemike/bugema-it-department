@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Resources - Bugema University IT Department</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .resource-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .resource-category {
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 30px;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .resource-category.active,
+        .resource-category:hover {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .resource-search {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            gap: 10px;
+        }
+        
+        .resource-search input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid var(--light-bg);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .resource-search button {
+            padding: 15px 30px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .resource-search button:hover {
+            background: var(--primary-color);
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .resource-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .resource-header i {
+            font-size: 2rem;
+            color: var(--secondary-color);
+        }
+        
+        .resource-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        
+        .resource-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .resource-body {
+            padding: 20px;
+        }
+        
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        
+        .resource-downloads {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .resource-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .resource-tag {
+            background: var(--light-bg);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--primary-color);
+        }
+        
+        .resource-footer {
+            padding: 15px 20px;
+            border-top: 1px solid var(--light-bg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .resource-btn {
+            padding: 8px 20px;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .resource-btn:hover {
+            background: var(--primary-color);
+        }
+        
+        .resource-preview {
+            width: 40px;
+            height: 40px;
+            background: var(--light-bg);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-color);
+        }
+        
+        .featured-resource {
+            border: 2px solid gold;
+            position: relative;
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: gold;
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            z-index: 1;
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--secondary-color);
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: white;
+        }
+        
+        .upload-area:hover {
+            background: var(--light-bg);
+        }
+        
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .resource-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .resource-tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--light-text);
+            position: relative;
+        }
+        
+        .resource-tab.active {
+            color: var(--secondary-color);
+        }
+        
+        .resource-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+        
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .course-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: block;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .course-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .course-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .course-card p {
+            color: var(--light-text);
+            margin-bottom: 15px;
+        }
+        
+        .course-card span {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        /* Page Header Style */
+        .page-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .breadcrumb {
+            margin-top: 15px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> +256-XXX-XXX-XXX</span>
+                <span><i class="fas fa-envelope"></i> it@bugemauniv.ac.ug</span>
+            </div>
+            <div class="student-links">
+                <a href="students.html"><i class="fas fa-user-graduate"></i> Student Portal</a>
+                <a href="helpdesk.html"><i class="fas fa-headset"></i> Help Desk</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="../assets/images/logo.png" alt="Bugema University Logo">
+                <span>IT Department</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="about.html">About <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about.html#department">About IT Department</a></li>
+                        <li><a href="about.html#mission">Mission & Vision</a></li>
+                        <li><a href="about.html#programs">Programs Offered</a></li>
+                        <li><a href="about.html#achievements">Department Achievements</a></li>
+                    </ul>
+                </li>
+                <li><a href="staff.html">Staff & Lecturers</a></li>
+                <li><a href="students.html">Students</a></li>
+                <li><a href="resources.html" class="active">Resources</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="clubs.html">IT Clubs</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="opportunities.html">Opportunities</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="helpdesk.html">Help Desk</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="#" class="btn-login" onclick="openModal('login')">Login</a>
+                <a href="#" class="btn-register" onclick="openModal('register')">Register</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Academic Resources</h1>
+            <p>Access lecture notes, past papers, assignments, and more to support your learning journey.</p>
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> / <span>Academic Resources</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter -->
+    <section class="resource-filters" style="padding: 40px 0; background: var(--light-bg);">
+        <div class="container">
+            <div class="resource-search">
+                <input type="text" id="resourceSearch" placeholder="Search for resources by title, course, or lecturer...">
+                <button onclick="searchResources()"><i class="fas fa-search"></i> Search</button>
+            </div>
+            
+            <div class="resource-categories">
+                <span class="resource-category active" data-category="all">All Resources</span>
+                <span class="resource-category" data-category="notes">Lecture Notes</span>
+                <span class="resource-category" data-category="past_papers">Past Papers</span>
+                <span class="resource-category" data-category="assignments">Assignments</span>
+                <span class="resource-category" data-category="lab_manuals">Lab Manuals</span>
+                <span class="resource-category" data-category="tutorials">Tutorials</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Tabs -->
+    <section class="resource-content" style="padding: 40px 0;">
+        <div class="container">
+            <div class="resource-tabs">
+                <button class="resource-tab active" data-tab="all">All Resources</button>
+                <button class="resource-tab" data-tab="recent">Recently Added</button>
+                <button class="resource-tab" data-tab="popular">Most Downloaded</button>
+                <button class="resource-tab" data-tab="my-courses">My Courses</button>
+            </div>
+            
+            <!-- Resources Grid -->
+            <div class="resources-grid" id="resourcesContainer">
+                <!-- Featured Resource -->
+                <div class="resource-card featured-resource">
+                    <div class="featured-badge">Featured</div>
+                    <div class="resource-header">
+                        <i class="fas fa-file-pdf"></i>
+                        <div>
+                            <h3>Introduction to Programming - Complete Notes</h3>
+                            <p>Course: BIT101 | Lecturer: Dr. Robert Kato</p>
+                        </div>
+                    </div>
+                    <div class="resource-body">
+                        <div class="resource-meta">
+                            <span><i class="far fa-calendar"></i> Added: March 10, 2024</span>
+                            <span class="resource-downloads"><i class="fas fa-download"></i> 1,234 downloads</span>
+                        </div>
+                        <p>Comprehensive lecture notes covering variables, data types, control structures, functions, and arrays. Includes code examples and practice exercises.</p>
+                        <div class="resource-tags">
+                            <span class="resource-tag">Python</span>
+                            <span class="resource-tag">Beginners</span>
+                            <span class="resource-tag">Week 1-5</span>
+                        </div>
+                    </div>
+                    <div class="resource-footer">
+                        <div class="resource-preview">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <button class="resource-btn" onclick="downloadResource(1)"><i class="fas fa-download"></i> Download PDF</button>
+                    </div>
+                </div>
+
+                <!-- Past Paper -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <i class="fas fa-file-alt"></i>
+                        <div>
+                            <h3>Database Systems - Past Paper 2023</h3>
+                            <p>Course: BIT102 | Lecturer: Dr. Grace Auma</p>
+                        </div>
+                    </div>
+                    <div class="resource-body">
+                        <div class="resource-meta">
+                            <span><i class="far fa-calendar"></i> Added: February 28, 2024</span>
+                            <span class="resource-downloads"><i class="fas fa-download"></i> 892 downloads</span>
+                        </div>
+                        <p>Final examination paper for Database Systems including SQL queries, normalization, and ER diagrams.</p>
+                        <div class="resource-tags">
+                            <span class="resource-tag">SQL</span>
+                            <span class="resource-tag">Exam 2023</span>
+                            <span class="resource-tag">With Solutions</span>
+                        </div>
+                    </div>
+                    <div class="resource-footer">
+                        <div class="resource-preview">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <button class="resource-btn" onclick="downloadResource(2)"><i class="fas fa-download"></i> Download PDF</button>
+                    </div>
+                </div>
+
+                <!-- Assignment -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <i class="fas fa-tasks"></i>
+                        <div>
+                            <h3>Web Development - Assignment 3</h3>
+                            <p>Course: BIT201 | Lecturer: Dr. Robert Kato</p>
+                        </div>
+                    </div>
+                    <div class="resource-body">
+                        <div class="resource-meta">
+                            <span><i class="far fa-calendar"></i> Added: March 5, 2024</span>
+                            <span class="resource-downloads"><i class="fas fa-download"></i> 567 downloads</span>
+                        </div>
+                        <p>Build a responsive portfolio website using HTML, CSS, and JavaScript. Includes requirements and grading rubric.</p>
+                        <div class="resource-tags">
+                            <span class="resource-tag">HTML</span>
+                            <span class="resource-tag">CSS</span>
+                            <span class="resource-tag">JavaScript</span>
+                            <span class="resource-tag">Due: March 25</span>
+                        </div>
+                    </div>
+                    <div class="resource-footer">
+                        <div class="resource-preview">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <button class="resource-btn" onclick="downloadResource(3)"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+
+                <!-- Lab Manual -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <i class="fas fa-flask"></i>
+                        <div>
+                            <h3>Networking Lab Manual - Semester 2</h3>
+                            <p>Course: BIT203 | Lecturer: Prof. Sarah Namutebi</p>
+                        </div>
+                    </div>
+                    <div class="resource-body">
+                        <div class="resource-meta">
+                            <span><i class="far fa-calendar"></i> Added: February 15, 2024</span>
+                            <span class="resource-downloads"><i class="fas fa-download"></i> 423 downloads</span>
+                        </div>
+                        <p>10 networking labs covering subnetting, routing protocols, network configuration, and troubleshooting.</p>
+                        <div class="resource-tags">
+                            <span class="resource-tag">Cisco</span>
+                            <span class="resource-tag">Packet Tracer</span>
+                            <span class="resource-tag">Hands-on</span>
+                        </div>
+                    </div>
+                    <div class="resource-footer">
+                        <div class="resource-preview">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <button class="resource-btn" onclick="downloadResource(4)"><i class="fas fa-download"></i> Download PDF</button>
+                    </div>
+                </div>
+
+                <!-- Programming Tutorial -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <i class="fas fa-code"></i>
+                        <div>
+                            <h3>Python Programming Tutorial - Data Structures</h3>
+                            <p>Course: BIT101 | Lecturer: Dr. John Mukasa</p>
+                        </div>
+                    </div>
+                    <div class="resource-body">
+                        <div class="resource-meta">
+                            <span><i class="far fa-calendar"></i> Added: March 1, 2024</span>
+                            <span class="resource-downloads"><i class="fas fa-download"></i> 1,056 downloads</span>
+                        </div>
+                        <p>Comprehensive tutorial on Python data structures: lists, tuples, dictionaries, sets, and their applications.</p>
+                        <div class="resource-tags">
+                            <span class="resource-tag">Python</span>
+                            <span class="resource-tag">Data Structures</span>
+                            <span class="resource-tag">Code Examples</span>
+                        </div>
+                    </div>
+                    <div class="resource-footer">
+                        <div class="resource-preview">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <button class="resource-btn" onclick="downloadResource(5)"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+
+                <!-- Past Paper with Solutions -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <i class="fas fa-file-pdf"></i>
+                        <div>
+                            <h3>Cybersecurity Fundamentals - Past Paper 2023</h3>
+                            <p>Course: BIT301 | Lecturer: Prof. Sarah Namutebi</p>
+                        </div>
+                    </div>
+                    <div class="resource-body">
+                        <div class="resource-meta">
+                            <span><i class="far fa-calendar"></i> Added: January 20, 2024</span>
+                            <span class="resource-downloads"><i class="fas fa-download"></i> 734 downloads</span>
+                        </div>
+                        <p>Final exam with detailed solutions covering cryptography, network security, and security policies.</p>
+                        <div class="resource-tags">
+                            <span class="resource-tag">Security</span>
+                            <span class="resource-tag">With Solutions</span>
+                            <span class="resource-tag">Exam</span>
+                        </div>
+                    </div>
+                    <div class="resource-footer">
+                        <div class="resource-preview">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <button class="resource-btn" onclick="downloadResource(6)"><i class="fas fa-download"></i> Download PDF</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div style="text-align: center; margin-top: 50px;">
+                <button class="btn-primary" style="display: inline-block; border: none; cursor: pointer;" onclick="loadMoreResources()">Load More Resources</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section (For Lecturers) -->
+    <section class="upload-section" style="padding: 60px 0; background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title">Upload Resources</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 40px;">Lecturers can upload course materials, assignments, and past papers for students.</p>
+            
+            <div class="upload-area" onclick="document.getElementById('fileUpload').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Click to Upload or Drag and Drop</h3>
+                <p>Support: PDF, DOC, PPT, ZIP (Max 50MB)</p>
+                <input type="file" id="fileUpload" style="display: none;" multiple onchange="handleFileUpload(this.files)">
+            </div>
+            
+            <div class="upload-guidelines" style="margin-top: 30px; background: white; padding: 20px; border-radius: 10px;">
+                <h4><i class="fas fa-info-circle" style="color: var(--secondary-color);"></i> Upload Guidelines:</h4>
+                <ul style="margin-top: 10px; padding-left: 20px;">
+                    <li>Ensure files are properly named (e.g., BIT101_Notes_Week1.pdf)</li>
+                    <li>Include course code and resource type in the filename</li>
+                    <li>Maximum file size: 50MB per file</li>
+                    <li>Allowed formats: PDF, DOC, DOCX, PPT, PPTX, ZIP, RAR</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resource Categories -->
+    <section class="resource-categories-section" style="padding: 60px 0;">
+        <div class="container">
+            <h2 class="section-title">Browse by Course</h2>
+            
+            <div class="course-grid">
+                <a href="#" class="course-card">
+                    <i class="fas fa-code"></i>
+                    <h3>BIT101</h3>
+                    <p>Introduction to Programming</p>
+                    <span>24 resources →</span>
+                </a>
+                
+                <a href="#" class="course-card">
+                    <i class="fas fa-database"></i>
+                    <h3>BIT102</h3>
+                    <p>Database Systems</p>
+                    <span>18 resources →</span>
+                </a>
+                
+                <a href="#" class="course-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>BIT201</h3>
+                    <p>Web Development</p>
+                    <span>31 resources →</span>
+                </a>
+                
+                <a href="#" class="course-card">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>BIT203</h3>
+                    <p>Computer Networks</p>
+                    <span>15 resources →</span>
+                </a>
+                
+                <a href="#" class="course-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>BIT301</h3>
+                    <p>Cybersecurity</p>
+                    <span>22 resources →</span>
+                </a>
+                
+                <a href="#" class="course-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>BIT401</h3>
+                    <p>Artificial Intelligence</p>
+                    <span>19 resources →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About IT Department</h4>
+                    <p>Bugema University IT Department is committed to excellence in technology education and innovation.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="staff.html">Staff</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Student Resources</h4>
+                    <ul>
+                        <li><a href="students.html">Student Portal</a></li>
+                        <li><a href="downloads.html">Downloads</a></li>
+                        <li><a href="community.html">Forum</a></li>
+                        <li><a href="helpdesk.html">Help Desk</a></li>
+                        <li><a href="opportunities.html">Opportunities</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bugema University, Uganda</li>
+                        <li><i class="fas fa-phone"></i> +256-XXX-XXX-XXX</li>
+                        <li><i class="fas fa-envelope"></i> it@bugemauniv.ac.ug</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Bugema University IT Department. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchTab('register')">Register</button>
+            </div>
+            <div id="loginForm" class="auth-form active">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="lecturer">Lecturer</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="form-options">
+                        <label>
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn-submit">Login</button>
+                </form>
+            </div>
+            <div id="registerForm" class="auth-form">
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Student ID (if student)</label>
+                        <input type="text" placeholder="Enter student ID">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="Confirm password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="lecturer">Lecturer</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function searchResources() {
+            const query = document.getElementById('resourceSearch').value;
+            if (query.length > 2) {
+                window.bugemaIT.showAlert(`Searching for "${query}"...`, 'info');
+                // In real implementation, this would filter the resources
+            } else {
+                window.bugemaIT.showAlert('Please enter at least 3 characters', 'error');
+            }
+        }
+        
+        function downloadResource(id) {
+            window.bugemaIT.showAlert('Starting download...', 'success');
+            // In real implementation, this would trigger file download
+        }
+        
+        function handleFileUpload(files) {
+            if (files.length > 0) {
+                window.bugemaIT.showAlert(`Uploading ${files.length} file(s)...`, 'info');
+                // In real implementation, this would upload the files
+                setTimeout(() => {
+                    window.bugemaIT.showAlert('Files uploaded successfully!', 'success');
+                }, 2000);
+            }
+        }
+        
+        function loadMoreResources() {
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                const container = document.getElementById('resourcesContainer');
+                
+                // Add new resource cards
+                const newResources = [
+                    {
+                        icon: 'fas fa-file-pdf',
+                        title: 'Operating Systems - Lecture Notes',
+                        course: 'BIT202',
+                        lecturer: 'Dr. Grace Auma',
+                        date: 'March 12, 2024',
+                        downloads: 345,
+                        tags: ['OS', 'Process Management', 'Memory']
+                    },
+                    {
+                        icon: 'fas fa-file-alt',
+                        title: 'Software Engineering - Past Paper',
+                        course: 'BIT302',
+                        lecturer: 'Dr. Robert Kato',
+                        date: 'March 8, 2024',
+                        downloads: 567,
+                        tags: ['UML', 'Agile', 'Design Patterns']
+                    }
+                ];
+                
+                newResources.forEach(res => {
+                    const card = document.createElement('div');
+                    card.className = 'resource-card';
+                    card.innerHTML = `
+                        <div class="resource-header">
+                            <i class="${res.icon}"></i>
+                            <div>
+                                <h3>${res.title}</h3>
+                                <p>Course: ${res.course} | Lecturer: ${res.lecturer}</p>
+                            </div>
+                        </div>
+                        <div class="resource-body">
+                            <div class="resource-meta">
+                                <span><i class="far fa-calendar"></i> Added: ${res.date}</span>
+                                <span class="resource-downloads"><i class="fas fa-download"></i> ${res.downloads} downloads</span>
+                            </div>
+                            <p>Comprehensive study materials for ${res.course}.</p>
+                            <div class="resource-tags">
+                                ${res.tags.map(tag => `<span class="resource-tag">${tag}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="resource-footer">
+                            <div class="resource-preview">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <button class="resource-btn" onclick="downloadResource(${Math.random()})"><i class="fas fa-download"></i> Download</button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+                
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                window.bugemaIT.showAlert('More resources loaded!', 'success');
+            }, 1500);
+        }
+        
+        // Category filtering
+        document.querySelectorAll('.resource-category').forEach(category => {
+            category.addEventListener('click', function() {
+                document.querySelectorAll('.resource-category').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                window.bugemaIT.showAlert(`Showing ${this.textContent}`, 'info');
+            });
+        });
+        
+        // Tab switching
+        document.querySelectorAll('.resource-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.resource-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                window.bugemaIT.showAlert(`Showing ${this.textContent}`, 'info');
+            });
+        });
+        
+        // Modal functions
+        function openModal(type) {
+            document.getElementById('authModal').style.display = 'block';
+            switchTab(type);
+        }
+        
+        function closeModal() {
+            document.getElementById('authModal').style.display = 'none';
+        }
+        
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const forms = document.querySelectorAll('.auth-form');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            forms.forEach(f => f.classList.remove('active'));
+            
+            if (tab === 'login') {
+                tabs[0].classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('registerForm').classList.add('active');
+            }
+        }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            window.bugemaIT.showAlert('Login successful! Redirecting...', 'success');
+            setTimeout(() => {
+                closeModal();
+            }, 2000);
+        }
+        
+        function handleRegister(e) {
+            e.preventDefault();
+            window.bugemaIT.showAlert('Registration successful! Please check your email.', 'success');
+            setTimeout(() => {
+                closeModal();
+            }, 2000);
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const authModal = document.getElementById('authModal');
+            if (event.target == authModal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

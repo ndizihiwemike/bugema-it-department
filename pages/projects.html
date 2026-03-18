@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Projects - Bugema University IT Department</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .project-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .project-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .project-stat {
+            text-align: center;
+        }
+        
+        .project-stat .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .project-stat .label {
+            opacity: 0.9;
+        }
+        
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .project-filter {
+            padding: 10px 25px;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .project-filter.active,
+        .project-filter:hover {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .project-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .project-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .project-item:hover .project-image img {
+            transform: scale(1.1);
+        }
+        
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .project-item:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        .project-overlay a {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .project-overlay a:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .project-content {
+            padding: 20px;
+        }
+        
+        .project-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .project-student {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .project-student i {
+            color: var(--secondary-color);
+            margin-right: 5px;
+        }
+        
+        .project-description {
+            color: var(--light-text);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .tech-tag {
+            background: var(--light-bg);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--primary-color);
+        }
+        
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid var(--light-bg);
+        }
+        
+        .project-stats-small {
+            display: flex;
+            gap: 15px;
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        
+        .project-stats-small i {
+            color: var(--secondary-color);
+            margin-right: 3px;
+        }
+        
+        .featured-project {
+            border: 3px solid gold;
+        }
+        
+        .featured-ribbon {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: gold;
+            color: var(--primary-color);
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-weight: bold;
+            z-index: 1;
+        }
+        
+        .year-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            z-index: 1;
+        }
+        
+        .submit-project-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .submit-project-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .submit-project-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* Page Header Style */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .breadcrumb {
+            margin-top: 15px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> +256-XXX-XXX-XXX</span>
+                <span><i class="fas fa-envelope"></i> it@bugemauniv.ac.ug</span>
+            </div>
+            <div class="student-links">
+                <a href="students.html"><i class="fas fa-user-graduate"></i> Student Portal</a>
+                <a href="helpdesk.html"><i class="fas fa-headset"></i> Help Desk</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="../assets/images/logo.png" alt="Bugema University Logo">
+                <span>IT Department</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="about.html">About <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about.html#department">About IT Department</a></li>
+                        <li><a href="about.html#mission">Mission & Vision</a></li>
+                        <li><a href="about.html#programs">Programs Offered</a></li>
+                        <li><a href="about.html#achievements">Department Achievements</a></li>
+                    </ul>
+                </li>
+                <li><a href="staff.html">Staff & Lecturers</a></li>
+                <li><a href="students.html">Students</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="clubs.html">IT Clubs</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="opportunities.html">Opportunities</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="helpdesk.html">Help Desk</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="#" class="btn-login" onclick="openModal('login')">Login</a>
+                <a href="#" class="btn-register" onclick="openModal('register')">Register</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Student Projects</h1>
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> / <span>Student Projects</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Hero Section -->
+    <section class="project-hero">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 20px;">Student Projects</h1>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Showcasing innovation, creativity, and technical excellence from our students</p>
+            
+            <div class="project-stats">
+                <div class="project-stat">
+                    <span class="number">150+</span>
+                    <span class="label">Completed Projects</span>
+                </div>
+                <div class="project-stat">
+                    <span class="number">45</span>
+                    <span class="label">Ongoing Projects</span>
+                </div>
+                <div class="project-stat">
+                    <span class="number">12</span>
+                    <span class="label">Industry Awards</span>
+                </div>
+                <div class="project-stat">
+                    <span class="number">5</span>
+                    <span class="label">Startups Launched</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Filters -->
+    <section class="project-filters-section">
+        <div class="container">
+            <div class="project-filters">
+                <button class="project-filter active" data-filter="all">All Projects</button>
+                <button class="project-filter" data-filter="final-year">Final Year</button>
+                <button class="project-filter" data-filter="ongoing">Ongoing</button>
+                <button class="project-filter" data-filter="web">Web Development</button>
+                <button class="project-filter" data-filter="mobile">Mobile Apps</button>
+                <button class="project-filter" data-filter="ai">AI & ML</button>
+                <button class="project-filter" data-filter="security">Cybersecurity</button>
+                <button class="project-filter" data-filter="iot">IoT</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="projects-section" style="padding: 40px 0 60px;">
+        <div class="container">
+            <!-- Featured Project -->
+            <h2 style="font-size: 2rem; margin-bottom: 30px; color: var(--primary-color);">Featured Projects</h2>
+            <div class="projects-grid" id="featured-projects">
+                <div class="project-item featured-project">
+                    <div class="featured-ribbon">Featured</div>
+                    <div class="year-badge">Final Year 2024</div>
+                    <div class="project-image">
+                        <img src="../assets/images/projects/project1.jpg" alt="AI Health Assistant">
+                        <div class="project-overlay">
+                            <a href="#"><i class="fas fa-link"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fas fa-play"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">AI & ML</span>
+                        <h3 class="project-title">AI Health Assistant</h3>
+                        <p class="project-student"><i class="fas fa-user-graduate"></i> John Doe (BIT, Final Year)</p>
+                        <p class="project-description">An AI-powered health monitoring system that uses machine learning to predict potential health issues based on symptoms and medical history. Includes a chatbot for preliminary diagnosis and medication reminders.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">TensorFlow</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">MongoDB</span>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-stats-small">
+                                <span><i class="far fa-eye"></i> 1.2k views</span>
+                                <span><i class="far fa-heart"></i> 89 likes</span>
+                            </div>
+                            <a href="#" style="color: var(--secondary-color);">Details →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="year-badge">Final Year 2024</div>
+                    <div class="project-image">
+                        <img src="../assets/images/projects/project2.jpg" alt="E-Learning Platform">
+                        <div class="project-overlay">
+                            <a href="#"><i class="fas fa-link"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fas fa-play"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Web Development</span>
+                        <h3 class="project-title">E-Learning Platform</h3>
+                        <p class="project-student"><i class="fas fa-user-graduate"></i> Jane Smith (BIT, Final Year)</p>
+                        <p class="project-description">Comprehensive e-learning platform with video lectures, interactive quizzes, assignment submission, and real-time progress tracking for students and teachers.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">Express</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">WebRTC</span>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-stats-small">
+                                <span><i class="far fa-eye"></i> 980 views</span>
+                                <span><i class="far fa-heart"></i> 67 likes</span>
+                            </div>
+                            <a href="#" style="color: var(--secondary-color);">Details →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="year-badge">Ongoing</div>
+                    <div class="project-image">
+                        <img src="../assets/images/projects/project3.jpg" alt="Smart Agriculture">
+                        <div class="project-overlay">
+                            <a href="#"><i class="fas fa-link"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fas fa-play"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">IoT</span>
+                        <h3 class="project-title">Smart Agriculture System</h3>
+                        <p class="project-student"><i class="fas fa-user-graduate"></i> Peter Okello (BIT, Year 3)</p>
+                        <p class="project-description">IoT-based system for monitoring soil moisture, temperature, and humidity. Automated irrigation system with mobile alerts and remote control capabilities.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Arduino</span>
+                            <span class="tech-tag">Raspberry Pi</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flutter</span>
+                            <span class="tech-tag">Firebase</span>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-stats-small">
+                                <span><i class="far fa-eye"></i> 756 views</span>
+                                <span><i class="far fa-heart"></i> 45 likes</span>
+                            </div>
+                            <a href="#" style="color: var(--secondary-color);">Details →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Projects -->
+            <h2 style="font-size: 2rem; margin: 50px 0 30px; color: var(--primary-color);">Recent Projects</h2>
+            <div class="projects-grid" id="recent-projects">
+                <!-- Project 4 -->
+                <div class="project-item">
+                    <div class="year-badge">2024</div>
+                    <div class="project-image">
+                        <img src="../assets/images/projects/project4.jpg" alt="Blockchain Voting">
+                        <div class="project-overlay">
+                            <a href="#"><i class="fas fa-link"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Blockchain</span>
+                        <h3 class="project-title">Secure Blockchain Voting System</h3>
+                        <p class="project-student"><i class="fas fa-user-graduate"></i> Sarah Akello (BSCS, Final Year)</p>
+                        <p class="project-description">Decentralized voting platform using blockchain technology ensuring transparency, security, and immutability of votes.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Ethereum</span>
+                            <span class="tech-tag">Solidity</span>
+                            <span class="tech-tag">Web3.js</span>
+                            <span class="tech-tag">React</span>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-stats-small">
+                                <span><i class="far fa-eye"></i> 634 views</span>
+                                <span><i class="far fa-heart"></i> 78 likes</span>
+                            </div>
+                            <a href="#" style="color: var(--secondary-color);">Details →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-item">
+                    <div class="year-badge">Ongoing</div>
+                    <div class="project-image">
+                        <img src="../assets/images/projects/project5.jpg" alt="Cybersecurity Toolkit">
+                        <div class="project-overlay">
+                            <a href="#"><i class="fas fa-link"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Cybersecurity</span>
+                        <h3 class="project-title">Penetration Testing Toolkit</h3>
+                        <p class="project-student"><i class="fas fa-user-graduate"></i> Michael Ochieng (BIT, Year 4)</p>
+                        <p class="project-description">Comprehensive toolkit for network scanning, vulnerability assessment, and penetration testing with reporting features.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Kali Linux</span>
+                            <span class="tech-tag">Django</span>
+                            <span class="tech-tag">Docker</span>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-stats-small">
+                                <span><i class="far fa-eye"></i> 892 views</span>
+                                <span><i class="far fa-heart"></i> 112 likes</span>
+                            </div>
+                            <a href="#" style="color: var(--secondary-color);">Details →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-item">
+                    <div class="year-badge">2023</div>
+                    <div class="project-image">
+                        <img src="../assets/images/projects/project6.jpg" alt="Mobile Payment App">
+                        <div class="project-overlay">
+                            <a href="#"><i class="fas fa-link"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Mobile App</span>
+                        <h3 class="project-title">CampusPay Mobile Payment</h3>
+                        <p class="project-student"><i class="fas fa-user-graduate"></i> Grace Nabatanzi (BIT, Graduated)</p>
+                        <p class="project-description">Mobile payment solution for campus transactions including cafeteria payments, fee deposits, and peer-to-peer transfers.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Flutter</span>
+                            <span class="tech-tag">Firebase</span>
+                            <span class="tech-tag">Stripe API</span>
+                            <span class="tech-tag">Node.js</span>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-stats-small">
+                                <span><i class="far fa-eye"></i> 1.5k views</span>
+                                <span><i class="far fa-heart"></i> 234 likes</span>
+                            </div>
+                            <a href="#" style="color: var(--secondary-color);">Details →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div style="text-align: center; margin-top: 50px;">
+                <button class="btn-primary" style="display: inline-block; border: none; cursor: pointer;" onclick="loadMoreProjects()">Load More Projects</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Submit Project Section -->
+    <section class="submit-project-section">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Have a Project to Share?</h2>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Showcase your work to fellow students, lecturers, and potential employers. Submit your project today!</p>
+            <button class="submit-project-btn" onclick="openSubmitProjectModal()"><i class="fas fa-upload"></i> Submit Your Project</button>
+            <p style="margin-top: 20px; opacity: 0.9;">Guidelines: Include project description, technologies used, and GitHub/demo links</p>
+        </div>
+    </section>
+
+    <!-- Project Submission Modal -->
+    <div id="submitProjectModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close" onclick="closeSubmitProjectModal()">&times;</span>
+            <h2 style="margin-bottom: 20px; color: var(--primary-color);">Submit Your Project</h2>
+            <form onsubmit="handleProjectSubmission(event)">
+                <div class="form-group">
+                    <label>Project Title</label>
+                    <input type="text" placeholder="Enter project title" required>
+                </div>
+                <div class="form-group">
+                    <label>Project Category</label>
+                    <select required>
+                        <option value="">Select Category</option>
+                        <option value="final-year">Final Year Project</option>
+                        <option value="ongoing">Ongoing Project</option>
+                        <option value="web">Web Development</option>
+                        <option value="mobile">Mobile App</option>
+                        <option value="ai">AI & ML</option>
+                        <option value="security">Cybersecurity</option>
+                        <option value="iot">IoT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Project Description</label>
+                    <textarea rows="5" placeholder="Describe your project, features, and impact" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Technologies Used</label>
+                    <input type="text" placeholder="e.g., Python, React, MongoDB" required>
+                </div>
+                <div class="form-group">
+                    <label>GitHub Repository URL</label>
+                    <input type="url" placeholder="https://github.com/username/project">
+                </div>
+                <div class="form-group">
+                    <label>Demo/Video URL</label>
+                    <input type="url" placeholder="https://youtube.com/... or https://demo-link.com">
+                </div>
+                <div class="form-group">
+                    <label>Project Image</label>
+                    <input type="file" accept="image/*">
+                </div>
+                <button type="submit" class="btn-submit">Submit Project</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About IT Department</h4>
+                    <p>Bugema University IT Department is committed to excellence in technology education and innovation.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="staff.html">Staff</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Student Resources</h4>
+                    <ul>
+                        <li><a href="students.html">Student Portal</a></li>
+                        <li><a href="downloads.html">Downloads</a></li>
+                        <li><a href="community.html">Forum</a></li>
+                        <li><a href="helpdesk.html">Help Desk</a></li>
+                        <li><a href="opportunities.html">Opportunities</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bugema University, Uganda</li>
+                        <li><i class="fas fa-phone"></i> +256-XXX-XXX-XXX</li>
+                        <li><i class="fas fa-envelope"></i> it@bugemauniv.ac.ug</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Bugema University IT Department. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchTab('register')">Register</button>
+            </div>
+            <div id="loginForm" class="auth-form active">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="lecturer">Lecturer</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="form-options">
+                        <label>
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn-submit">Login</button>
+                </form>
+            </div>
+            <div id="registerForm" class="auth-form">
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Student ID (if student)</label>
+                        <input type="text" placeholder="Enter student ID">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="Confirm password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="lecturer">Lecturer</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function loadMoreProjects() {
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                // Simulate loading more projects
+                const projectsGrid = document.getElementById('recent-projects');
+                
+                const newProjects = [
+                    {
+                        category: 'Web Development',
+                        title: 'E-commerce Platform',
+                        student: 'Faith Akello',
+                        year: 'Year 4',
+                        views: 456,
+                        likes: 67,
+                        tags: ['React', 'Node.js', 'MongoDB']
+                    },
+                    {
+                        category: 'AI & ML',
+                        title: 'Chatbot for Student Services',
+                        student: 'Samuel Okoth',
+                        year: 'Final Year',
+                        views: 789,
+                        likes: 92,
+                        tags: ['Python', 'NLP', 'Flask']
+                    }
+                ];
+                
+                newProjects.forEach(project => {
+                    const newProject = document.createElement('div');
+                    newProject.className = 'project-item';
+                    newProject.innerHTML = `
+                        <div class="year-badge">2024</div>
+                        <div class="project-image">
+                            <img src="../assets/images/projects/project-new.jpg" alt="New Project">
+                            <div class="project-overlay">
+                                <a href="#"><i class="fas fa-link"></i></a>
+                                <a href="#"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">${project.category}</span>
+                            <h3 class="project-title">${project.title}</h3>
+                            <p class="project-student"><i class="fas fa-user-graduate"></i> ${project.student} (BIT, ${project.year})</p>
+                            <p class="project-description">Innovative project solving real-world problems using modern technologies.</p>
+                            <div class="project-tech">
+                                ${project.tags.map(tag => `<span class="tech-tag">${tag}</span>`).join('')}
+                            </div>
+                            <div class="project-meta">
+                                <div class="project-stats-small">
+                                    <span><i class="far fa-eye"></i> ${project.views} views</span>
+                                    <span><i class="far fa-heart"></i> ${project.likes} likes</span>
+                                </div>
+                                <a href="#" style="color: var(--secondary-color);">Details →</a>
+                            </div>
+                        </div>
+                    `;
+                    projectsGrid.appendChild(newProject);
+                });
+                
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                window.bugemaIT.showAlert('More projects loaded!', 'success');
+            }, 1500);
+        }
+        
+        function openSubmitProjectModal() {
+            document.getElementById('submitProjectModal').style.display = 'block';
+        }
+        
+        function closeSubmitProjectModal() {
+            document.getElementById('submitProjectModal').style.display = 'none';
+        }
+        
+        function handleProjectSubmission(e) {
+            e.preventDefault();
+            window.bugemaIT.showAlert('Project submitted successfully! It will be reviewed by the department.', 'success');
+            setTimeout(() => {
+                closeSubmitProjectModal();
+                e.target.reset();
+            }, 2000);
+        }
+        
+        // Project filtering
+        document.querySelectorAll('.project-filter').forEach(filter => {
+            filter.addEventListener('click', function() {
+                document.querySelectorAll('.project-filter').forEach(f => f.classList.remove('active'));
+                this.classList.add('active');
+                window.bugemaIT.showAlert(`Showing ${this.textContent} projects`, 'info');
+                
+                // In real implementation, this would filter the projects
+                const filterValue = this.dataset.filter;
+                const projects = document.querySelectorAll('.project-item');
+                
+                projects.forEach(project => {
+                    if (filterValue === 'all') {
+                        project.style.display = 'block';
+                    } else {
+                        // This is a simplified example - in reality you'd have data attributes
+                        project.style.display = 'block';
+                    }
+                });
+            });
+        });
+        
+        // Modal functions
+        function openModal(type) {
+            document.getElementById('authModal').style.display = 'block';
+            switchTab(type);
+        }
+        
+        function closeModal() {
+            document.getElementById('authModal').style.display = 'none';
+        }
+        
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const forms = document.querySelectorAll('.auth-form');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            forms.forEach(f => f.classList.remove('active'));
+            
+            if (tab === 'login') {
+                tabs[0].classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('registerForm').classList.add('active');
+            }
+        }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            window.bugemaIT.showAlert('Login successful! Redirecting...', 'success');
+            setTimeout(() => {
+                closeModal();
+            }, 2000);
+        }
+        
+        function handleRegister(e) {
+            e.preventDefault();
+            window.bugemaIT.showAlert('Registration successful! Please check your email.', 'success');
+            setTimeout(() => {
+                closeModal();
+            }, 2000);
+        }
+        
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const submitModal = document.getElementById('submitProjectModal');
+            const authModal = document.getElementById('authModal');
+            
+            if (event.target == submitModal) {
+                closeSubmitProjectModal();
+            }
+            if (event.target == authModal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
