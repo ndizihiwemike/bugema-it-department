@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bugema University - IT Department</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> +256312351400</span>
+                <span><i class="fas fa-envelope"></i>bugemauniv.ac.ug</span>
+            </div>
+            <div class="student-links">
+                <a href="pages/students.html"><i class="fas fa-user-graduate"></i> Student Portal</a>
+                <a href="pages/helpdesk.html"><i class="fas fa-headset"></i> Help Desk</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="assets/logo_large.png" alt="Bugema University Logo">
+                <span>IT Department</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li class="dropdown">
+                    <a href="pages/about.html">About <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="pages/about.html#department">About IT Department</a></li>
+                        <li><a href="pages/about.html#mission">Mission & Vision</a></li>
+                        <li><a href="pages/about.html#programs">Programs Offered</a></li>
+                        <li><a href="pages/about.html#achievements">Department Achievements</a></li>
+                    </ul>
+                </li>
+                <li><a href="pages/staff.html">Staff & Lecturers</a></li>
+                <li><a href="pages/students.html">Students</a></li>
+                <li><a href="pages/resources.html">Resources</a></li>
+                <li><a href="pages/projects.html">Projects</a></li>
+                <li><a href="pages/clubs.html">IT Clubs</a></li>
+                <li><a href="pages/events.html">Events</a></li>
+                <li><a href="pages/opportunities.html">Opportunities</a></li>
+                <li><a href="pages/blog.html">Blog</a></li>
+                <li><a href="pages/community.html">Community</a></li>
+                <li><a href="pages/contact.html">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="#" class="btn-login" onclick="openModal('login')">Login</a>
+                <a href="#" class="btn-register" onclick="openModal('register')">Register</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Welcome to Bugema University <span>IT Department</span></h1>
+                <p>Shaping the future of technology through innovation, excellence, and godly principles</p>
+                <div class="hero-buttons">
+                    <a href="pages/about.html" class="btn-primary">Learn More</a>
+                    <a href="pages/students.html" class="btn-secondary">Student Portal</a>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Students</p>
+                </div>
+                <div class="stat-item">
+                    <h3>25+</h3>
+                    <p>Lecturers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100+</h3>
+                    <p>Projects</p>
+                </div>
+                <div class="stat-item">
+                    <h3>95%</h3>
+                    <p>Employment Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Cards -->
+    <section class="quick-access">
+        <div class="container">
+            <h2 class="section-title">Quick Access</h2>
+            <div class="card-grid">
+                <div class="card" onclick="location.href='pages/resources.html'">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Academic Resources</h3>
+                    <p>Access lecture notes, past papers, and assignments</p>
+                </div>
+                <div class="card" onclick="location.href='pages/projects.html'">
+                    <i class="fas fa-code"></i>
+                    <h3>Student Projects</h3>
+                    <p>View final year projects and ongoing work</p>
+                </div>
+                <div class="card" onclick="location.href='pages/events.html'">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Upcoming Events</h3>
+                    <p>Hackathons, workshops, and guest lectures</p>
+                </div>
+                <div class="card" onclick="location.href='pages/opportunities.html'">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Opportunities</h3>
+                    <p>Internships, jobs, and scholarships</p>
+                </div>
+                <div class="card" onclick="location.href='pages/community.html'">
+                    <i class="fas fa-users"></i>
+                    <h3>Community</h3>
+                    <p>Discussion forum and coding challenges</p>
+                </div>
+                <div class="card" onclick="location.href='pages/helpdesk.html'">
+                    <i class="fas fa-headset"></i>
+                    <h3>IT Help Desk</h3>
+                    <p>Submit tickets and track issues</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News & Announcements -->
+    <section class="latest-news">
+        <div class="container">
+            <h2 class="section-title">Latest News & Announcements</h2>
+            <div class="news-grid">
+                <div class="news-item">
+                    <span class="news-badge">New</span>
+                    <h3>Annual Hackathon 2024</h3>
+                    <p>Register now for the biggest coding competition of the year. Prizes worth 5 million UGX!</p>
+                    <div class="news-meta">
+                        <span><i class="fas fa-clock"></i> 2 days ago</span>
+                        <a href="pages/events.html">Read More</a>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <span class="news-badge">Important</span>
+                    <h3>Internship Opportunities</h3>
+                    <p>Top tech companies are hiring IT students for internships. Apply by March 30th.</p>
+                    <div class="news-meta">
+                        <span><i class="fas fa-clock"></i> 5 days ago</span>
+                        <a href="pages/opportunities.html">Read More</a>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <span class="news-badge">Update</span>
+                    <h3>New Lab Equipment</h3>
+                    <p>IT lab receives 50 new high-performance computers for student use.</p>
+                    <div class="news-meta">
+                        <span><i class="fas fa-clock"></i> 1 week ago</span>
+                        <a href="pages/about.html">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="featured-projects">
+        <div class="container">
+            <h2 class="section-title">Featured Student Projects</h2>
+            <div class="project-showcase">
+                <div class="project-card">
+                    <img src="assets/images/project1.jpg" alt="Project 1">
+                    <div class="project-info">
+                        <h3>AI Health Assistant</h3>
+                        <p>By John Doe (Final Year)</p>
+                        <p class="project-desc">An AI-powered health monitoring system for rural clinics</p>
+                        <a href="#" class="btn-view">View Project</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="assets/images/project2.jpg" alt="Project 2">
+                    <div class="project-info">
+                        <h3>E-Learning Platform</h3>
+                        <p>By Jane Smith (Year 3)</p>
+                        <p class="project-desc">Interactive learning platform for primary schools</p>
+                        <a href="#" class="btn-view">View Project</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="assets/images/project3.jpg" alt="Project 3">
+                    <div class="project-info">
+                        <h3>Smart Agriculture System</h3>
+                        <p>By Peter Okello (Final Year)</p>
+                        <p class="project-desc">IoT-based farm monitoring and automation</p>
+                        <a href="#" class="btn-view">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="upcoming-events">
+        <div class="container">
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="events-list">
+                <div class="event-item">
+                    <div class="event-date">
+                        <span class="day">15</span>
+                        <span class="month">MAR</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Web Development Workshop</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> IT Lab 101</p>
+                        <p><i class="fas fa-clock"></i> 10:00 AM - 1:00 PM</p>
+                    </div>
+                    <a href="#" class="btn-register">Register</a>
+                </div>
+                <div class="event-item">
+                    <div class="event-date">
+                        <span class="day">20</span>
+                        <span class="month">MAR</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Cybersecurity Guest Lecture</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Main Hall</p>
+                        <p><i class="fas fa-clock"></i> 2:00 PM - 4:00 PM</p>
+                    </div>
+                    <a href="#" class="btn-register">Register</a>
+                </div>
+                <div class="event-item">
+                    <div class="event-date">
+                        <span class="day">25</span>
+                        <span class="month">MAR</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Coding Challenge: Python</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Online</p>
+                        <p><i class="fas fa-clock"></i> All Day</p>
+                    </div>
+                    <a href="#" class="btn-register">Participate</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IT Clubs -->
+    <section class="it-clubs">
+        <div class="container">
+            <h2 class="section-title">Join Our IT Clubs</h2>
+            <div class="clubs-grid">
+                <div class="club-card">
+                    <i class="fas fa-code"></i>
+                    <h3>Coding Club</h3>
+                    <p>Weekly coding sessions and hackathons</p>
+                    <a href="pages/clubs.html#coding">Join →</a>
+                </div>
+                <div class="club-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Club</h3>
+                    <p>Explore artificial intelligence and machine learning</p>
+                    <a href="pages/clubs.html#ai">Join →</a>
+                </div>
+                <div class="club-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Cybersecurity Club</h3>
+                    <p>Learn ethical hacking and security practices</p>
+                    <a href="pages/clubs.html#security">Join →</a>
+                </div>
+                <div class="club-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Web Dev Club</h3>
+                    <p>Build modern web applications</p>
+                    <a href="pages/clubs.html#web">Join →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Students Say</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial">
+                    <img src="assets/images/student1.jpg" alt="Student">
+                    <p>"The IT department at Bugema University prepared me well for the industry. The hands-on projects and experienced lecturers made all the difference."</p>
+                    <h4>Sarah K.</h4>
+                    <span>Graduate 2023, Now at Google</span>
+                </div>
+                <div class="testimonial">
+                    <img src="assets/images/student2.jpg" alt="Student">
+                    <p>"The coding clubs and hackathons helped me build practical skills. I got my internship through the department's industry connections."</p>
+                    <h4>Michael O.</h4>
+                    <span>Final Year Student</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h3>Stay Updated with IT Department News</h3>
+            <p>Subscribe to get updates on events, opportunities, and resources</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About IT Department</h4>
+                    <p>Bugema University IT Department is committed to excellence in technology education and innovation.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="pages/about.html">About Us</a></li>
+                        <li><a href="pages/staff.html">Staff</a></li>
+                        <li><a href="pages/resources.html">Resources</a></li>
+                        <li><a href="pages/projects.html">Projects</a></li>
+                        <li><a href="pages/events.html">Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Student Resources</h4>
+                    <ul>
+                        <li><a href="pages/students.html">Student Portal</a></li>
+                        <li><a href="pages/downloads.html">Downloads</a></li>
+                        <li><a href="pages/community.html">Forum</a></li>
+                        <li><a href="pages/helpdesk.html">Help Desk</a></li>
+                        <li><a href="pages/opportunities.html">Opportunities</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bugema University, Uganda</li>
+                        <li><i class="fas fa-phone"></i> +256 312351400</li>
+                        <li><i class="fas fa-envelope"></i>bugemauniv.ac.ug</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Bugema University IT Department. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login/Register Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchTab('register')">Register</button>
+            </div>
+            <div id="loginForm" class="auth-form active">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="lecturer">Lecturer</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="form-options">
+                        <label>
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn-submit">Login</button>
+                </form>
+            </div>
+            <div id="registerForm" class="auth-form">
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Student ID (if student)</label>
+                        <input type="text" placeholder="Enter student ID">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="Confirm password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="lecturer">Lecturer</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
